@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المحقق اللغوي الصغير</title>
+<meta name="claude:search" content="لعبة تحقيق لغوية للصف السادس يحل فيها الطالب قضية مخطوطة مفقودة عبر 200 سؤال في النحو والإملاء موزعة على عشر مراحل متدرجة. تعرض لوحة قضية بخيوط حمراء، وأدلة وكلمة سر، ولوحة ترتيب للمنافسة بين الطلاب، وشهادة في النهاية. لغز تعليمي، مغامرة بوليسية، اختبار تفاعلي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap">
+<style>
+/* VOICE: تشويق بوليسي دافئ للأطفال، رسائل المفتش قصيرة ومشجعة
+   IDEA: ملف قضية حقيقي على لوحة فلّين في متحف ليلي
+   PICTURE: متحف ليلي ونخيل ومخطوطة تتوهج، ولوحة أدلة بخيوط حمراء
+   COLOUR and TYPE: كحلي ليلي، ذهبي لؤلؤي، ورق بيج، أحمر للأدلة، فيروزي للتراث — Tajawal
+   LAYOUT: شريط علوي ثابت للتقدم، وشاشة واحدة في كل مرة */
+:root{--night:#0c1830;--night2:#14264a;--gold:#e2b956;--pearl:#f6eedc;--paper:#f3e7cc;--paper2:#e6d4ad;--ink:#2b2116;--red:#c0392b;--teal:#1aa39a;--good:#2e9b5b;--bad:#c94a3b;--bg:var(--night);--card:var(--paper);--txt:#f6eedc}
+#app[data-mode=day]{--bg:#2f5d86;--night:#3d6f9c;--night2:#5b8db8;--txt:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#081122;color:var(--txt);font:17px/1.6 Tajawal,Dubai,Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" data-mode="night">
+
+<style>
+#app{min-height:100vh;background:radial-gradient(120% 80% at 70% 0%,var(--night2),var(--bg) 60%);position:relative}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(8,14,30,.88);backdrop-filter:blur(6px);border-bottom:1px solid rgba(226,185,86,.35)}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid rgba(226,185,86,.45);background:rgba(255,255,255,.06);color:var(--pearl);font-size:20px;display:grid;place-items:center;flex:none}
+.sdot{width:12px;height:12px;border-radius:50%;background:#7b8296;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.08)}.sdot.on{background:#35c46b;box-shadow:0 0 10px #35c46b}
+.ib:hover{background:rgba(226,185,86,.18)}
+.prog{flex:1;display:flex;flex-direction:column;gap:2px;padding:0 6px}
+.plab{font-size:13px;color:var(--gold);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:26px}
+.thread{position:absolute;top:12px;right:2%;left:2%;height:3px;background:rgba(255,255,255,.18);border-radius:3px}
+.thread i{position:absolute;top:0;right:0;height:100%;background:var(--red);border-radius:3px;box-shadow:0 0 8px rgba(192,57,43,.8);transition:width .6s}
+.pins{position:absolute;inset:0;display:flex;justify-content:space-between;padding:0 1%}
+.pin{width:18px;height:18px;margin-top:4px;border-radius:50%;background:#3a4664;border:2px solid #6b7796;display:grid;place-items:center;font-size:10px;color:#cfd6e6;font-weight:800}
+.pin.d{background:var(--red);border-color:#ffb3a8;color:#fff}
+.pin.c{background:var(--gold);border-color:#fff3c4;color:#3b2a00;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(226,185,86,.25)}}
+.scr{display:none;padding:18px max(4vw,14px) 40px;max-width:1180px;margin:0 auto}
+.scr.on{display:block;animation:fade .45s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.btn{min-height:48px;padding:10px 22px;border-radius:14px;border:0;font-weight:800;font-size:18px;background:linear-gradient(#f0cd70,#c99a2e);color:#2a1d00;box-shadow:0 4px 0 #8a6516,0 8px 18px rgba(0,0,0,.35)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8a6516}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--pearl);border:1px solid rgba(226,185,86,.5);box-shadow:none}
+.btn.red{background:linear-gradient(#e0604f,#a8301f);color:#fff;box-shadow:0 4px 0 #6d1d12}
+.btn.big{font-size:24px;padding:14px 34px;min-height:60px}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+.muted{opacity:.78}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast div{background:#12203d;border:1px solid var(--gold);color:var(--pearl);padding:10px 18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.4);animation:fade .3s;font-weight:700}
+</style>
+
+<header class="top">
+  <button class="ib" id="bBack" title="رجوع" aria-label="رجوع">↩</button>
+  <button class="ib" id="bHome" title="الواجهة الرئيسية" aria-label="الواجهة الرئيسية">🏠</button>
+  <div class="prog"><div class="plab" id="plab">القضية لم تبدأ بعد</div><div class="track"><div class="thread"><i id="pfill" style="width:0"></i></div><div class="pins" id="pins"></div></div></div>
+  <span class="sdot" id="syncDot" title="غير متصل"></span>
+  <button class="ib" id="bMute" title="الصوت" aria-label="كتم الصوت">🔊</button>
+  <button class="ib" id="bMenu" title="القائمة" aria-label="القائمة">☰</button>
+  <button class="ib" id="bExit" title="خروج" aria-label="خروج">⏻</button>
+</header>
+
+<style>
+.hero{position:relative;border-radius:26px;overflow:hidden;min-height:min(78vh,640px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:10px;background:#0a1427;border:1px solid rgba(226,185,86,.3);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.hero>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.beam{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,190,.28),rgba(255,240,190,0) 65%);top:10%;left:5%;animation:beam 9s ease-in-out infinite alternate;pointer-events:none;mix-blend-mode:screen}
+@keyframes beam{0%{transform:translate(0,0)}35%{transform:translate(260px,120px)}70%{transform:translate(80px,240px)}100%{transform:translate(380px,30px)}}
+.hpane{position:relative;z-index:2;padding:clamp(22px,4vw,48px);display:flex;flex-direction:column;gap:16px}
+.stamp{align-self:flex-start;border:3px solid var(--red);color:#ff8f80;padding:2px 14px;border-radius:6px;transform:rotate(-4deg);font-weight:900;letter-spacing:0;font-size:15px;background:rgba(192,57,43,.08)}
+.title{font-size:clamp(38px,6vw,64px);font-weight:900;color:var(--pearl);text-shadow:0 3px 0 #000,0 0 30px rgba(226,185,86,.35)}
+.title b{color:var(--gold)}
+.sub{font-size:18px;max-width:34em}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:800;color:var(--gold)}
+.sel{min-height:54px;font-size:19px;border-radius:14px;padding:8px 14px;background:var(--paper);color:var(--ink);border:3px solid var(--gold);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hchar{position:relative;z-index:2;align-self:end;display:flex;justify-content:center}
+.hchar svg{width:min(100%,380px);height:auto;filter:drop-shadow(0 20px 25px rgba(0,0,0,.6))}
+.bubble{position:absolute;top:-8%;right:58%;background:var(--paper);color:var(--ink);padding:12px 16px;border-radius:18px 18px 4px 18px;max-width:240px;font-weight:700;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.credit{font-size:13px;opacity:.7;margin-top:6px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hchar{order:-1;max-height:260px;overflow:hidden}.hchar svg{width:240px}.bubble{right:auto;left:8px;top:8px;max-width:180px;font-size:13px}}
+</style>
+
+<section class="scr on" id="s-home">
+  <div class="hero">
+    <svg class="bg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#091530"/><stop offset=".7" stop-color="#16305a"/><stop offset="1" stop-color="#1d4a6b"/></linearGradient>
+        <radialGradient id="pg" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f3e9d6"/><stop offset="1" stop-color="#c8b895"/></radialGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".85"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3140"/><stop offset="1" stop-color="#17131c"/></linearGradient>
+      </defs>
+      <rect width="1200" height="700" fill="url(#sky)"/>
+      <g fill="#fff" opacity=".8"><circle cx="120" cy="80" r="1.6"/><circle cx="300" cy="40" r="1.2"/><circle cx="470" cy="110" r="1.4"/><circle cx="640" cy="60" r="1"/><circle cx="820" cy="30" r="1.5"/><circle cx="1000" cy="90" r="1.2"/><circle cx="1130" cy="50" r="1.6"/><circle cx="560" cy="180" r="1"/><circle cx="220" cy="170" r="1.1"/></g>
+      <circle cx="210" cy="120" r="46" fill="#fbf2d2"/><circle cx="228" cy="108" r="46" fill="#0d1d3c" opacity=".92"/>
+      <rect y="560" width="1200" height="140" fill="url(#sea)"/>
+      <g stroke="#4a3f52" stroke-width="2" opacity=".6"><path d="M0 600 H1200 M0 640 H1200 M0 680 H1200"/><path d="M80 560 V700 M240 560 V700 M400 560 V700 M560 560 V700 M720 560 V700 M880 560 V700 M1040 560 V700"/></g>
+      <g fill="#0a1222"><path d="M150 560 Q146 420 160 330 L170 330 Q160 420 166 560Z"/><path d="M165 335 Q110 300 70 330 Q120 315 165 340Z M165 335 Q220 290 270 320 Q215 310 167 342Z M165 332 Q150 270 110 250 Q150 280 162 336Z M166 332 Q190 270 235 255 Q190 285 168 336Z M165 336 Q130 350 100 390 Q140 355 166 342Z M166 336 Q205 350 232 392 Q195 355 166 342Z"/>
+        <path d="M330 560 Q326 450 338 380 L346 380 Q338 450 344 560Z"/><path d="M342 384 Q300 360 270 380 Q305 370 342 390Z M342 384 Q385 355 420 375 Q385 368 344 390Z M342 382 Q330 335 300 322 Q330 345 340 386Z M343 382 Q362 338 392 330 Q362 350 345 386Z"/></g>
+      <g transform="translate(450 470)"><rect x="0" y="40" width="8" height="50" fill="#2a2030"/><path d="M-10 40 H18 L12 20 H-4Z" fill="#2a2030"/><rect x="-6" y="22" width="20" height="18" fill="#ffcf6a" opacity=".85"/><circle cx="4" cy="31" r="26" fill="url(#glow)" opacity=".7"/></g>
+      <g transform="translate(560 190)">
+        <rect x="0" y="80" width="600" height="300" fill="#e8e2d2"/><rect x="0" y="80" width="600" height="300" fill="#0a1530" opacity=".55"/>
+        <rect x="-20" y="60" width="640" height="26" fill="#d9d1bd"/><rect x="-20" y="60" width="640" height="26" fill="#0a1530" opacity=".45"/>
+        <g fill="#0b1630" opacity=".85"><rect x="40" y="130" width="70" height="150" rx="35"/><rect x="150" y="130" width="70" height="150" rx="35"/><rect x="380" y="130" width="70" height="150" rx="35"/><rect x="490" y="130" width="70" height="150" rx="35"/></g>
+        <g fill="#f5c35a" opacity=".55"><rect x="160" y="150" width="50" height="40" rx="20"/></g>
+        <rect x="255" y="160" width="90" height="220" fill="#122244"/>
+        <circle cx="300" cy="240" r="70" fill="url(#glow)"/>
+        <rect x="262" y="210" width="76" height="70" fill="rgba(180,220,255,.18)" stroke="#bfe3ff" stroke-opacity=".6"/>
+        <g transform="translate(300 246)"><rect x="-20" y="-11" width="40" height="22" rx="2" fill="#f1e2bd"/><rect x="-25" y="-14" width="7" height="28" rx="3" fill="#8a5a2b"/><rect x="18" y="-14" width="7" height="28" rx="3" fill="#8a5a2b"/><path d="M-13 -4 H13 M-13 2 H10 M-13 7 H8" stroke="#7a5a2b" stroke-width="1.6"/></g>
+        <rect x="250" y="280" width="100" height="16" fill="#7a5a2b"/>
+      </g>
+      <rect y="560" width="1200" height="8" fill="#0b2232" opacity=".6"/>
+    </svg>
+    <div class="beam"></div>
+    <div class="hpane">
+      <span class="stamp">ملف سري • القضية رقم ٦</span>
+      <h1 class="title">المحقق <b>اللغوي</b> الصغير</h1>
+      <p class="sub">اختفت «مخطوطة الضاد» النادرة من متحف البحرين الوطني، وتركت العصابة رسائل مليئة بالأخطاء. حلّ الألغاز اللغوية، واجمع الأدلة، واكشف الحقيقة!</p>
+      <div class="field"><label for="selName">اسم المحقق</label>
+        <select id="selName" class="sel"></select></div>
+      <div class="row"><button class="btn big" id="bStart">ابدأ التحقيق 🔍</button><button class="btn ghost" id="bBoard1">لوحة المحققين 🏆</button></div>
+      <div class="credit">مادة اللغة العربية • الصف السادس • مدرسة سافرة الابتدائية الإعدادية للبنين • إعداد: أ. خالد الحمري</div>
+    </div>
+    <div class="hchar"><div class="bubble">مرحبًا أيها المحقق! أنا المفتش بو راشد. القضية تنتظرك.</div><div id="homeInsp"></div></div>
+  </div>
+</section>
+
+<style>
+.idcard{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;background:linear-gradient(135deg,var(--paper),var(--paper2));color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 20px 40px rgba(0,0,0,.4);position:relative;max-width:900px;margin:10px auto}
+.idcard::before{content:"";position:absolute;inset:10px;border:2px dashed rgba(90,60,20,.35);border-radius:16px;pointer-events:none}
+.photo{background:#d9c497;border-radius:14px;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.25);transform:rotate(-2deg);overflow:hidden;align-self:start}
+.idcard h2{font-size:34px;font-weight:900}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.kv div{background:rgba(255,255,255,.55);border-radius:12px;padding:8px 12px}
+.kv b{display:block;font-size:24px;color:#7a2418}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{width:78px;text-align:center;font-size:12px;font-weight:800;opacity:.35;filter:grayscale(1)}
+.badge.on{opacity:1;filter:none}
+.badge svg{width:58px;height:58px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.tl{background:#2b2116;color:var(--paper);border-radius:12px;padding:6px 12px;font-weight:700}
+@media(max-width:640px){.idcard{grid-template-columns:1fr}.photo{max-width:200px;margin:0 auto}}
+</style>
+<section class="scr" id="s-card">
+  <div class="idcard">
+    <div class="photo" id="cardPhoto"></div>
+    <div>
+      <div class="muted" style="font-weight:800;color:#7a2418">بطاقة محقق رسمية • متحف البحرين الوطني</div>
+      <h2 id="cardName"></h2>
+      <div style="font-weight:800" id="cardRank"></div>
+      <div class="kv"><div>النقاط<b id="cardPts">0</b></div><div>المراحل المحلولة<b id="cardStages">0</b></div><div>الإجابات الصحيحة<b id="cardCorrect">0</b></div></div>
+      <div style="font-weight:800;margin-bottom:6px">الأوسمة</div>
+      <div class="badges" id="cardBadges"></div>
+      <div class="tools" id="cardTools"></div>
+      <div class="row" style="margin-top:16px"><button class="btn big" id="bToBoard">إلى لوحة القضية ←</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cork{border-radius:24px;padding:18px;background:#8a5a32 radial-gradient(circle at 20% 30%,rgba(0,0,0,.12) 2px,transparent 3px) 0 0/18px 18px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.08) 2px,transparent 3px) 0 0/22px 22px;box-shadow:inset 0 0 0 10px #5a3518,inset 0 0 40px rgba(0,0,0,.5),0 20px 40px rgba(0,0,0,.4);position:relative}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+.bhead h2{font-size:clamp(26px,4vw,38px);color:#fff4d6;text-shadow:0 2px 0 #3a1e08}
+.notes{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 16px;padding:16px 6px}
+.notes>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.note{position:relative;z-index:2;background:var(--paper);color:var(--ink);border-radius:4px;padding:18px 10px 10px;min-height:120px;box-shadow:0 8px 14px rgba(0,0,0,.35);text-align:center;border:0;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px}
+.note:nth-child(odd){transform:rotate(-2deg)}.note:nth-child(even){transform:rotate(2deg)}
+.note::before{content:"";position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#b02a1c);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.note .n{font-size:26px;font-weight:900;color:#7a2418;line-height:1}
+.note .t{font-size:15px}
+.note .l{font-size:12px;opacity:.75}
+.note.lock{filter:grayscale(.8) brightness(.75);cursor:not-allowed}
+.note.cur{outline:4px solid var(--gold);animation:pulse 1.4s infinite}
+.note .ok{position:absolute;bottom:6px;left:6px;border:2px solid var(--red);color:var(--red);font-size:11px;padding:0 5px;transform:rotate(-12deg);font-weight:900}
+.side{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.panel{background:rgba(243,231,204,.95);color:var(--ink);border-radius:14px;padding:14px;box-shadow:0 8px 14px rgba(0,0,0,.3)}
+.panel h3{font-size:20px;margin-bottom:8px;color:#7a2418}
+.sus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.su{position:relative;text-align:center;font-weight:800;font-size:14px}
+.su .ph{background:#cdb788;border-radius:10px;overflow:hidden;aspect-ratio:5/6}
+.su.x .ph{filter:grayscale(1) brightness(.85)}
+.su.x::after{content:"بريء";position:absolute;top:30%;left:50%;transform:translateX(-50%) rotate(-14deg);border:3px solid var(--good);color:var(--good);background:rgba(255,255,255,.75);padding:0 8px;font-weight:900;font-size:18px}
+.pw{display:flex;gap:6px;flex-wrap:wrap;direction:rtl}
+.pw span{width:32px;height:44px;font-size:22px!important;border-radius:8px;background:#2b2116;color:var(--gold);display:grid;place-items:center;font-size:26px;font-weight:900}
+.pw span.gap{background:none;width:14px}
+.clues{margin:10px 0 0;padding:0 18px 0 0;font-size:15px}
+@media(max-width:820px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}.side{grid-template-columns:1fr}.notes>svg{display:none}}
+</style>
+<section class="scr" id="s-board">
+  <div class="cork">
+    <div class="bhead"><h2>لوحة القضية: سرّ مخطوطة الضاد</h2><button class="btn ghost" id="bBoard2">لوحة المحققين 🏆</button></div>
+    <div class="notes" id="notes"></div>
+    <div class="side">
+      <div class="panel"><h3>المشتبه بهم</h3><div class="sus" id="sus"></div></div>
+      <div class="panel"><h3>كلمة السر</h3><div class="pw" id="pw"></div><h3 style="margin-top:12px">الأدلة التي جمعتها</h3><ol class="clues" id="clues"></ol></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.play{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:16px;align-items:start}
+.dossier{position:relative;background:linear-gradient(var(--paper),#efe0bf);color:var(--ink);border-radius:6px 22px 22px 22px;padding:clamp(18px,3vw,34px);box-shadow:0 20px 40px rgba(0,0,0,.45);min-height:420px}
+.dossier::before{content:"";position:absolute;top:-16px;right:24px;width:150px;height:22px;background:var(--paper2);border-radius:10px 10px 0 0}
+.clip{position:absolute;top:-18px;left:46%;width:26px;height:60px;border:4px solid #9aa3ad;border-radius:14px;border-bottom-color:transparent}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800;background:#2b2116;color:var(--paper)}
+.chip.lv1{background:#2e9b5b}.chip.lv2{background:#d08a1c}.chip.lv3{background:#c0392b}.chip.lv4{background:#5b2a86}
+.qtext{font-size:clamp(21px,2.6vw,28px);font-weight:800;line-height:1.7;margin:6px 0 16px}
+.sent{font-size:clamp(22px,2.8vw,30px);font-weight:700;background:#fffaf0;border:2px dashed #b9a274;border-radius:14px;padding:14px 18px;line-height:2;margin-bottom:16px}
+.blank{display:inline-block;min-width:110px;border-bottom:4px solid var(--red);text-align:center;color:#7a2418;padding:0 6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.op{min-height:58px;border-radius:14px;border:3px solid #c7ad74;background:#fffaf0;color:var(--ink);font-size:21px;font-weight:800;padding:8px 14px;box-shadow:0 4px 0 #b39860;transition:transform .15s}
+.op:hover{transform:translateY(-2px)}
+.op.ok{background:#d9f3e2;border-color:var(--good);box-shadow:0 4px 0 #1f7442}
+.op.no{background:#f9dcd7;border-color:var(--bad);box-shadow:0 4px 0 #8e2e22;opacity:.65;text-decoration:line-through}
+.op.gone{visibility:hidden}
+.op:disabled{cursor:default}
+.word{display:inline-block;border:0;background:none;font:inherit;font-weight:800;color:var(--ink);padding:0 6px;border-radius:8px;margin:0 1px}
+.word:hover{background:#f3dfa8}
+.word.no{background:#f9dcd7;text-decoration:line-through}
+.word.ok{background:#f9dcd7;text-decoration:line-through;color:var(--bad)}
+.fix{color:var(--good);font-weight:900;margin-inline-start:4px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border-radius:14px;background:rgba(0,0,0,.05);margin-bottom:12px}
+.it{border:2px solid #b9a274;background:#fffaf0;border-radius:12px;padding:6px 12px;font-weight:800;font-size:18px;color:var(--ink);min-height:44px}
+.it.sel{background:var(--gold);border-color:#8a6516}
+.it.bad{background:#f9dcd7;border-color:var(--bad)}
+.it.good{background:#d9f3e2;border-color:var(--good)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.bin{border:3px dashed #8f7444;border-radius:16px;min-height:130px;padding:8px;background:rgba(255,255,255,.4);display:flex;flex-direction:column;gap:6px}
+.bin h4{margin:0 0 4px;text-align:center;font-size:18px;color:#7a2418}
+.bin.hot{background:rgba(226,185,86,.25)}
+.cl{background:#fffaf0;border-right:6px solid var(--red);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:19px;font-weight:700;animation:fade .4s}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;display:none;gap:12px;align-items:flex-start;font-size:18px}
+.fb.on{display:flex}
+.fb.g{background:#d9f3e2;border:2px solid var(--good)}
+.fb.r{background:#fbe3df;border:2px solid var(--bad)}
+.fb .av{width:70px;flex:none}
+.fb b{display:block;font-size:20px}
+.side2{display:flex;flex-direction:column;gap:10px;position:sticky;top:90px}
+.tool{border-radius:16px;border:2px solid rgba(226,185,86,.6);background:rgba(10,20,40,.7);color:var(--pearl);padding:10px;text-align:center;font-weight:800;min-height:84px}
+.tool span{display:block;font-size:28px}
+.tool em{font-style:normal;background:var(--gold);color:#2a1d00;border-radius:999px;padding:0 9px;font-size:14px}
+.tool:disabled{opacity:.4;cursor:not-allowed}
+.score{background:rgba(10,20,40,.7);border:2px solid rgba(226,185,86,.6);border-radius:16px;padding:10px;text-align:center}
+.score b{font-size:30px;color:var(--gold);display:block;line-height:1.1}
+.streak{font-size:14px;color:#ffcf8a}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media(max-width:600px){.top{flex-wrap:wrap}.prog{order:9;flex-basis:100%;padding:4px 0 0}.top .ib{width:42px;height:42px}}
+@media(max-width:820px){.play{grid-template-columns:1fr}.side2{position:static;flex-direction:row;flex-wrap:wrap}.side2>*{flex:1 1 120px}}
+</style>
+<section class="scr" id="s-play">
+  <div class="play">
+    <div class="dossier" id="dos"><span class="clip"></span>
+      <div class="qmeta" id="qmeta"></div>
+      <div id="qbody"></div>
+      <div class="fb" id="fb"></div>
+      <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" id="bNext" style="display:none">التالي ←</button></div>
+    </div>
+    <aside class="side2">
+      <div class="score">نقاطك<b id="ptsNow">0</b><div class="streak" id="stk"></div></div>
+      <button class="tool" id="tLens"><span>🔍</span>عدسة القاعدة <em id="cLens">0</em></button>
+      <button class="tool" id="tFile"><span>📁</span>ملف القضية <em id="cFile">0</em></button>
+      <button class="tool" id="tElim"><span>❌</span>إبعاد المشتبه به <em id="cElim">0</em></button>
+    </aside>
+  </div>
+</section>
+
+<style>
+.lb{background:var(--paper);color:var(--ink);border-radius:22px;padding:clamp(16px,3vw,28px);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.lb h2{font-size:clamp(28px,4vw,40px);color:#7a2418;margin-bottom:6px}
+.race{position:relative;height:120px;margin:16px 0 22px;background:linear-gradient(#cfe6ea,#a7cfd6);border-radius:16px;overflow:hidden}
+.race .ln{position:absolute;top:60px;right:4%;left:4%;height:4px;background:var(--red)}
+.race .fin{position:absolute;top:22px;left:2%;font-size:30px}
+.dot{position:absolute;top:44px;width:34px;height:34px;margin-right:-17px;border-radius:50%;background:#14264a;color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;border:3px solid #fff;box-shadow:0 3px 6px rgba(0,0,0,.3);transition:right .6s}
+.dot.me{background:var(--red)}
+.dot:nth-child(odd){top:16px}.dot:nth-child(3n){top:72px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th{text-align:right;padding:8px;border-bottom:3px solid #c7ad74;color:#7a2418}
+td{padding:8px;border-bottom:1px solid #dcc89c}
+td.n{text-align:left;font-weight:900;white-space:nowrap}
+tr.me td{background:#f7e5b4}
+.bar{height:10px;background:#e3d3ad;border-radius:6px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:var(--red)}
+.sync{font-size:13px;opacity:.75;margin-top:10px}
+</style>
+<section class="scr" id="s-lead">
+  <div class="lb">
+    <h2>لوحة المحققين 🏆</h2>
+    <div class="muted">من يقترب أكثر من حل القضية؟</div>
+    <div class="race" id="race"><div class="ln"></div><div class="fin">📜</div></div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>المحقق</th><th>الرتبة</th><th>المرحلة</th><th>التقدم</th><th>النقاط</th></tr></thead><tbody id="lbBody"></tbody></table></div>
+    <div class="sync" id="syncNote"></div>
+  </div>
+</section>
+
+<style>
+.finale{background:linear-gradient(#0d2744,#06131f);border-radius:24px;padding:clamp(18px,3vw,34px);border:1px solid rgba(226,185,86,.4);text-align:center}
+.finale h2{font-size:clamp(30px,5vw,50px);color:var(--gold);margin-bottom:10px}
+.fscene{display:flex;justify-content:center;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.fscene>div{width:min(42%,260px)}
+.story{max-width:760px;margin:14px auto;font-size:19px}
+.cert{max-width:900px;margin:16px auto}
+.cert canvas{width:100%;height:auto;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+@media print{body *{visibility:hidden}#certCv,#certCv *{visibility:visible}#certCv{position:fixed;inset:0;width:100%}}
+</style>
+<section class="scr" id="s-final">
+  <div class="finale">
+    <h2>تم حل القضية! 🎉</h2>
+    <div class="fscene"><div id="finKid"></div><div id="finSalem"></div><div id="finInsp"></div></div>
+    <p class="story" id="finStory"></p>
+    <div class="cert"><canvas id="certCv" width="1600" height="1130"></canvas></div>
+    <div class="row" style="justify-content:center"><button class="btn" id="bPng">حفظ الشهادة صورةً 🖼️</button><button class="btn ghost" id="bPrint">طباعة 🖨️</button><button class="btn ghost" id="bFinLead">لوحة المحققين 🏆</button></div>
+  </div>
+</section>
+
+<style>
+.ov{position:fixed;inset:0;z-index:60;background:rgba(3,8,18,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex;animation:fade .3s}
+.modal{background:var(--paper);color:var(--ink);border-radius:22px;padding:22px;max-width:640px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,.5);position:relative}
+.modal h3{font-size:26px;color:#7a2418;margin-bottom:10px}
+.modal .x{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:12px;border:0;background:#2b2116;color:var(--paper);font-size:20px}
+.drawer{position:fixed;top:64px;left:12px;z-index:55;width:min(330px,calc(100vw - 24px));background:#0f1d38;border:1px solid var(--gold);border-radius:16px;padding:10px;display:none;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.drawer.on{display:block;animation:fade .25s}
+.drawer details{border-bottom:1px solid rgba(226,185,86,.25);padding:6px 4px}
+.drawer summary,.drawer .lk{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer;color:var(--pearl);background:none;border:0;width:100%;text-align:right;padding:0 6px}
+.drawer label{display:flex;flex-direction:column;gap:2px;margin:8px 6px;font-size:15px}
+.tg{display:flex!important;flex-direction:row!important;justify-content:space-between;align-items:center}
+input[type=range]{width:100%;accent-color:var(--gold);height:30px}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--gold)}
+.inp{min-height:46px;border-radius:12px;border:2px solid #c7ad74;padding:6px 12px;font-size:16px;background:#fffaf0;color:var(--ink)}
+.tlist{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;background:#fffaf0;border-radius:10px;padding:6px 8px}
+.trow .sm{min-height:40px;padding:4px 10px;border-radius:10px;border:0;font-weight:800;background:#2b2116;color:var(--paper)}
+.trow .sm.r{background:var(--bad)}
+.stage-ov{text-align:center}
+.bigstamp{display:inline-block;border:6px solid var(--red);color:var(--red);font-size:clamp(28px,5vw,44px);font-weight:900;padding:4px 20px;border-radius:10px;transform:rotate(-8deg) scale(3);opacity:0;animation:stampin .5s .2s forwards}
+@keyframes stampin{to{transform:rotate(-8deg) scale(1);opacity:1}}
+.letter{display:inline-grid;place-items:center;width:84px;height:96px;background:#2b2116;color:var(--gold);font-size:56px;font-weight:900;border-radius:14px;margin:12px auto;animation:fade .6s .6s both}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:80}
+</style>
+<div class="drawer" id="drawer">
+  <details><summary>⚙️ الإعدادات</summary>
+    <label>سطوع الشاشة<input type="range" id="setBright" min="50" max="130" value="100"></label>
+    <label class="tg">الموسيقى الخلفية<input type="checkbox" id="setMusicOn" checked></label>
+    <label>مستوى الموسيقى<input type="range" id="setMusic" min="0" max="100" value="50"></label>
+    <label class="tg">المؤثرات الصوتية<input type="checkbox" id="setSfxOn" checked></label>
+    <label>مستوى المؤثرات<input type="range" id="setSfx" min="0" max="100" value="70"></label>
+    <label class="tg">الوضع النهاري<input type="checkbox" id="setDay"></label>
+    <button class="lk" id="bResetSet">↺ إعادة ضبط الإعدادات</button>
+  </details>
+  <button class="lk" id="bTeacher">👨‍🏫 لوحة المعلم</button>
+  <button class="lk" id="bLead3">🏆 لوحة المحققين</button>
+  <button class="lk" id="bHelp">📖 تعليمات اللعب</button>
+  <button class="lk" id="bAbout">ℹ️ عن اللعبة</button>
+</div>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<canvas id="cf"></canvas>
+</div>
+
+<script>
+{
+/* ===================== المزامنة عبر Firebase =====================
+   رابط قاعدة بيانات Firebase (Realtime Database) نفسها المستخدمة في لعبة «فرسان التحدي».
+   تُحفظ بيانات هذه اللعبة في فرع مستقل اسمه mlq حتى لا تختلط بالألعاب الأخرى.
+   داخل صفحة Claude تُستخدم قاعدة بيانات الصفحة تلقائيًّا بدلًا منها. */
+const FB_URL="https://fursan-273be-default-rtdb.europe-west1.firebasedatabase.app";
+const FB_ROOT="mlq";
+
+/* ===================== الطلاب ===================== */
+const DEFAULT_NAMES=["بكيل فهمي","ماجد وسيم","علي حمدي","محمد شجاع","عبدالرحمن عبدالرحيم","عمر عبدالجليل","صقر مسعود","راشد عبدالله","يعقوب حسن","يعقوب محمد","عمر البلوشي","محمد الدوسري","عبدالرحمن محمود","أصيل الزهراني","حمد العماش","عادل نسيم","خالد عبدالرشيد","أحمد البوعركي","عماد العنزي","محمد النوبي","أحد محمد","عمر يوسف","فهد إبراهيم","محمد علي","محمد أمين","وسام الحاج","علي فاروق","عيد ثاني","أحمد صالح"];
+
+/* ===================== المراحل ===================== */
+const STAGES=[
+{n:"الرسالة الأولى",l:"إفراد الفعل مع الفاعل",
+ intro:"أهلًا أيها المحقق! وجدنا أول رسالة تركتها العصابة، وأفعالها مضطربة لا تتفق مع فاعليها. أصلحها لنعرف من أين نبدأ.",
+ rule:"إذا تقدّم الفعل على فاعله المثنى أو الجمع بقي مفردًا: «نجحَ الطالبانِ»، «نجحَ الطلابُ»، «نجحتِ الطالباتُ».<br>وإذا تأخّر الفعل عن الاسم طابقه في العدد: «الطالبانِ نجحا»، «الطلابُ نجحوا»، «الطالباتُ نجحْنَ».",
+ ex:"«___ اللاعبونَ إلى الملعبِ» (دخلَ / دخلوا)<br>← نختار «دخلَ»؛ لأن الفعل جاء قبل فاعله الجمع فيبقى مفردًا.<br>أما «اللاعبونَ دخلوا الملعبَ» فالفعل جاء بعد الاسم فطابقه.",
+ clue:"بقعة حبر أسود قرب خزانة العرض."},
+{n:"الفاعل المجهول",l:"نائب الفاعل",
+ intro:"الحارس يقول إن الخزانة «فُتِحَت» لكنه لا يعرف من فتحها! الفاعل مجهول… تتبّع نائب الفاعل لتعرف ماذا حدث.",
+ rule:"نائب الفاعل: اسم مرفوع يأتي بعد فعل مبني للمجهول، ويحلّ محلّ الفاعل المحذوف.<br>• الماضي المبني للمجهول: يُضمّ أوله ويُكسر ما قبل آخره (كُتِبَ).<br>• المضارع المبني للمجهول: يُضمّ أوله ويُفتح ما قبل آخره (يُكتَبُ).<br>وعند التحويل يصير المفعول به نائب فاعل مرفوعًا.",
+ ex:"«فتحَ الحارسُ البابَ» ← «فُتِحَ البابُ»<br>حذفنا الفاعل (الحارس)، وضممنا أول الفعل وكسرنا ما قبل آخره، ورفعنا «البابُ» نائبًا عن الفاعل.",
+ clue:"ورقة ممزّقة كُتب عليها: «نُقِلَتِ المخطوطةُ ليلًا»."},
+{n:"الشاهدان",l:"المثنى",
+ intro:"شاهدان رأيا شيئًا غريبًا تلك الليلة. اسمع شهادتيهما بدقة، وانتبه لعلامات المثنى!",
+ rule:"المثنى: اسم يدلّ على اثنين أو اثنتين بزيادة (ان) أو (ين) على مفرده.<br>• يُرفع بالألف: جاءَ الشاهدانِ.<br>• يُنصب بالياء: رأيتُ الشاهدَيْنِ.<br>• يُجرّ بالياء: سلّمتُ على الشاهدَيْنِ.",
+ ex:"«شكرَ المفتشُ ___» (الحارسانِ / الحارسَيْنِ)<br>← «الحارسَيْنِ»: مفعول به منصوب وعلامة نصبه الياء لأنه مثنى.",
+ clue:"شهادة الشاهدَيْن: التاجر كان في سوق المنامة طوال الليل.",sus:0},
+{n:"سجلّ الموظفين",l:"جمع المذكر السالم",
+ intro:"الموظفون المناوبون كانوا في المتحف تلك الليلة. افحص سجلّاتهم بدقة، فالجموع فيها مضطربة!",
+ rule:"جمع المذكر السالم: ما دلّ على أكثر من اثنين بزيادة (ون) أو (ين) على مفرده دون تغيير في بنائه.<br>• يُرفع بالواو: نجحَ المجتهدونَ.<br>• يُنصب بالياء: كرّمتُ المجتهدينَ.<br>• يُجرّ بالياء: فرحتُ بالمجتهدينَ.",
+ ex:"«سلّمَ المديرُ على ___» (الفائزونَ / الفائزينَ)<br>← «الفائزينَ»: اسم مجرور وعلامة جرّه الياء لأنه جمع مذكر سالم.",
+ clue:"قطعة من مخطط المتحف عليها علامة عند المكتبة القديمة."},
+{n:"رسائل الراويات",l:"جمع المؤنث السالم",
+ intro:"عثرنا في الأرشيف على رسائل قديمة كتبتها راويات الحكايات الشعبية. فيها رمز سري، لكن العصابة عبثت بجموعها!",
+ rule:"جمع المؤنث السالم: ما دلّ على أكثر من اثنتين بزيادة ألف وتاء (ات) على مفرده.<br>• يُرفع بالضمة: حضرتِ المعلماتُ.<br>• يُنصب بالكسرة نيابةً عن الفتحة: شكرتُ المعلماتِ.<br>• يُجرّ بالكسرة: سلّمتُ على المعلماتِ.",
+ ex:"«زيّنتِ الطالباتُ ___ » (اللوحاتَ / اللوحاتِ)<br>← «اللوحاتِ»: مفعول به منصوب وعلامة نصبه الكسرة نيابةً عن الفتحة؛ لأنه جمع مؤنث سالم.",
+ clue:"رسالة قديمة: «الكنزُ يحرسه من يحبّه»."},
+{n:"أسرار السوق القديم",l:"جمع التكسير",
+ intro:"في السوق القديم تتغيّر الكلمات كما تتغيّر البضائع! ابحث بين الدكاكين عن جموع التكسير.",
+ rule:"جمع التكسير: ما دلّ على أكثر من اثنين مع تغيّر في بناء مفرده (كتاب ← كُتُب، شجرة ← أشجار، مدينة ← مُدُن).<br>يُعرب بالحركات الأصلية: يُرفع بالضمة، ويُنصب بالفتحة، ويُجرّ بالكسرة.",
+ ex:"«قرأتُ ___ المفيدةَ» (الكتبُ / الكتبَ)<br>← «الكتبَ»: مفعول به منصوب وعلامة نصبه الفتحة الظاهرة؛ لأن جمع التكسير يُعرب بالحركات الأصلية.",
+ clue:"دفتر الدوام: عامل الصيانة كان يصلح المصعد طوال ليلة الحادثة.",sus:1},
+{n:"سجل العائلة",l:"حذف الألف من كلمتي ابن وابنة",
+ intro:"في سجلّ عائلات المتحف أسماء كثيرة… وإحداها مزوّرة. راقب الألف في كلمتي (ابن) و(ابنة)!",
+ rule:"تُحذف ألف (ابن، ابنة):<br>• إذا وقعت بين علمين والثاني أبٌ للأول: خالدُ بنُ الوليدِ.<br>• إذا جاءت بعد «يا» النداء: يا بنَ الوطنِ.<br>وتثبت الألف إذا جاءت في أول الكلام أو السطر، أو لم تقع بين علمين، أو لم يكن الثاني أبًا للأول، أو كانت مثنّاة (ابنا عمّي).",
+ ex:"«أنسُ ___ مالكٍ» (ابنُ / بنُ)<br>← «بنُ» بحذف الألف؛ لأنها وقعت بين علمين، ومالك أبو أنس.",
+ clue:"اسم في السجلّ: «سالمُ بنُ راشدٍ – حارسُ المخطوطةِ القديمُ»."},
+{n:"الباب المغلق",l:"همزة الوصل وهمزة القطع",
+ intro:"وصلنا إلى الباب المغلق في مخزن المتحف! قفله لا يُفتح إلا لمن يميّز همزة الوصل من همزة القطع.",
+ rule:"همزة الوصل: تُنطق في أول الكلام وتسقط في وصله، وتُكتب ألفًا بلا همزة (ا): في ماضي الخماسي والسداسي وأمرهما ومصدرهما (انتصرَ، استخرجَ، استخراج)، وأمر الثلاثي (اكتبْ)، و(أل) التعريف، والأسماء: اسم، ابن، ابنة، امرؤ، امرأة، اثنان، اثنتان.<br>همزة القطع: تُنطق دائمًا وتُكتب (أ، إ): في ماضي الرباعي وأمره ومصدره (أكرمَ، أكرِمْ، إكرام)، والمضارع المبدوء بهمزة المتكلم (أكتبُ)، والضمائر (أنا، أنتَ)، والحروف (إلى، أنْ)، وبقية الأسماء (أحمد، أرض).",
+ ex:"«استخرجَ»: ماضٍ سداسي ← همزة وصل.<br>«أرسلَ»: ماضٍ رباعي ← همزة قطع.<br>«إرسال»: مصدر رباعي ← همزة قطع.",
+ clue:"مفتاح نحاسي محفور عليه قلم ودواة."},
+{n:"غرفة الأرشيف",l:"مراجعة نحوية مركّبة",
+ intro:"في غرفة الأرشيف ملفات قديمة تخلط كل القواعد معًا. ركّز… فنحن نقترب من الحقيقة!",
+ rule:"• الفعل قبل فاعله المثنى والجمع مفرد، وبعده مطابق.<br>• نائب الفاعل مرفوع بعد فعل مبني للمجهول.<br>• المثنى: الألف رفعًا، والياء نصبًا وجرًّا.<br>• جمع المذكر السالم: الواو رفعًا، والياء نصبًا وجرًّا.<br>• جمع المؤنث السالم: الضمة رفعًا، والكسرة نصبًا وجرًّا.<br>• جمع التكسير: بالحركات الأصلية.",
+ ex:"«كُرِّمَ المتفوقونَ»<br>← «المتفوقونَ»: نائب فاعل مرفوع وعلامة رفعه الواو؛ لأنه جمع مذكر سالم.",
+ clue:"تسجيل الكاميرا: أمين المتحف كان في مكتبه يكتب التقرير طوال الليل.",sus:2},
+{n:"المواجهة الأخيرة",l:"النحو والإملاء معًا",
+ intro:"كل المشتبه بهم أبرياء… إذن أين المخطوطة؟! الرسائل الأخيرة بين يديك، فيها أخطاء نحوية وإملائية. حلّها لتنكشف الحقيقة!",
+ rule:"راجع كل القواعد: الإفراد والمطابقة، نائب الفاعل، المثنى، الجموع الثلاثة، حذف ألف ابن وابنة، همزة الوصل والقطع.<br>نصيحة المحقق: اقرأ الجملة كاملة، ثم حدّد موقع الكلمة (فاعل؟ مفعول به؟ مجرور؟) قبل أن تختار علامتها.",
+ ex:"«إنطلقَ المسافرينَ» فيها خطآن:<br>• «انطلقَ» همزتها همزة وصل لأنه ماضٍ خماسي.<br>• «المسافرونَ» فاعل مرفوع بالواو لأنه جمع مذكر سالم.",
+ clue:"رسالة الخطّاط سالم: «المخطوطة في أمان، تحرسها رفوف المكتبة القديمة»."}
+];
+const PASS=["ك","ن","ز","ا","ل","ع","ر","ب","ي","ة"];
+const RANKS=[{t:"محقق مبتدئ",at:1,c:"#7fb069"},{t:"محقق متطور",at:3,c:"#4aa3df"},{t:"محقق محترف",at:5,c:"#e2b956"},{t:"محقق مبدع",at:7,c:"#e07a3f"},{t:"محقق خارق",at:9,c:"#b04ad8"},{t:"محقق أسطوري",at:10,c:"#d63a3a"}];
+const SUS=[{n:"التاجر",k:"merchant"},{n:"عامل الصيانة",k:"diver"},{n:"أمين المتحف",k:"curator"}];
+
+/* ===================== بنك الأسئلة (200) ===================== */
+const mc=(q,o,a,f)=>({t:"mc",q,o,a,f});
+const fl=(q,o,a,f)=>({t:"fill",q,o,a,f});
+const tf=(q,v,f)=>({t:"mc",tf:1,q,o:["صحيح","خطأ"],a:v?0:1,f});
+const sp=(q,s,a,fix,f)=>({t:"spot",q,s,a,fix,f});
+const cl=(q,bins,items,f)=>({t:"cls",q,bins,items,f});
+const cu=(c,q,o,a,f)=>({t:"clue",c,q,o,a,f});
+const SP="اضغط على الكلمة المزوّرة (الخاطئة) في الجملة:";
+const Q=[
+/* 1 إفراد الفعل مع الفاعل */
+[
+fl("___ الطالبانِ إلى المدرسةِ مبكرَيْنِ.",["حضرَ","حضرا","حضروا"],0,"الفعل جاء قبل فاعله المثنى (الطالبانِ) فيبقى مفردًا: حضرَ."),
+fl("___ الطلابُ الأوراقَ في سلّةِ المهملاتِ.",["رمى","رموا","رميا"],0,"الفعل تقدّم على الفاعل الجمع (الطلابُ) فبقي مفردًا: رمى."),
+fl("___ الطالباتُ في مسابقةِ الرسمِ.",["شاركتِ","شاركْنَ","شاركوا"],0,"الفعل قبل الفاعل جمع المؤنث يبقى مفردًا مع تاء التأنيث: شاركتِ الطالباتُ."),
+fl("المسافرانِ ___ إلى الوطنِ.",["عادا","عادَ","عادوا"],0,"الفعل جاء بعد الاسم المثنى فطابقه بألف الاثنين: المسافرانِ عادا."),
+fl("اللاعبونَ ___ بالكأسِ.",["فرحوا","فرحَ","فرحا"],0,"الفعل تأخّر عن الاسم الجمع فطابقه بواو الجماعة: اللاعبونَ فرحوا."),
+fl("الممرضاتُ ___ المرضى بعنايةٍ.",["يرعَيْنَ","ترعى","يرعونَ"],0,"الفعل جاء بعد جمع المؤنث فاتصلت به نون النسوة: الممرضاتُ يرعَيْنَ."),
+fl("___ العاملانِ اللافتةَ فوقَ البابِ.",["يرفعُ","يرفعانِ","يرفعونَ"],0,"الفعل المضارع تقدّم على فاعله المثنى فبقي مفردًا: يرفعُ العاملانِ."),
+sp(SP,"سافروا الحجاجُ إلى مكةَ المكرمةِ.","سافروا","سافرَ","الفعل تقدّم على الفاعل الجمع (الحجاجُ) فيجب أن يكون مفردًا: سافرَ الحجاجُ."),
+mc("أيّ الجمل الآتية صحيحة؟",["نجحَ الطالبانِ في الاختبارِ.","نجحا الطالبانِ في الاختبارِ.","الطالبانِ نجحَ في الاختبارِ."],0,"«نجحَ الطالبانِ»: الفعل قبل المثنى مفرد. أما إذا تأخر فنقول: الطالبانِ نجحا."),
+fl("الفتاتانِ ___ القرآنَ الكريمَ.",["تحفظانِ","تحفظُ","يحفظْنَ"],0,"الفعل جاء بعد المثنى المؤنث فطابقه: الفتاتانِ تحفظانِ."),
+cl("صنّف الجمل الآتية إلى صحيحة وخاطئة:",["جملة صحيحة","جملة خاطئة"],[["زارَ السياحُ المتحفَ.",0],["العمالُ بنوا الجسرَ.",0],["تفوّقْنَ الطالباتُ.",1],["المهندسانِ صمّمَ المبنى.",1]],"الفعل قبل فاعله مفرد (زارَ السياحُ)، وبعد الاسم مطابق (العمالُ بنوا). والصواب: «تفوّقتِ الطالباتُ» و«المهندسانِ صمّما المبنى»."),
+fl("___ المعلماتُ الطالباتِ المتفوقاتِ.",["كرّمتِ","كرّمْنَ","كرّما"],0,"الفعل قبل الفاعل جمع المؤنث يبقى مفردًا مع تاء التأنيث: كرّمتِ المعلماتُ."),
+fl("الأطفالُ ___ في الحديقةِ.",["يلعبونَ","يلعبُ","يلعبانِ"],0,"الفعل جاء بعد الاسم الجمع (الأطفالُ) فطابقه بواو الجماعة: يلعبونَ."),
+mc("حوّل الجملة الفعلية إلى اسمية: «سافرَ الطبيبانِ لحضورِ المؤتمرِ».",["الطبيبانِ سافرا لحضورِ المؤتمرِ.","الطبيبانِ سافرَ لحضورِ المؤتمرِ.","الطبيبانِ سافروا لحضورِ المؤتمرِ."],0,"عندما تقدّم المثنى على الفعل طابقه الفعل بألف الاثنين: سافرا."),
+mc("حوّل الجملة إلى اسمية: «يدعو الحجاجُ ربَّهم بخشوعٍ».",["الحجاجُ يدعونَ ربَّهم بخشوعٍ.","الحجاجُ يدعو ربَّهم بخشوعٍ.","الحجاجُ يدعوا ربَّهم بخشوعٍ."],0,"تقدّم الاسم الجمع فطابقه الفعل بواو الجماعة: يدعونَ."),
+mc("حوّل الجملة إلى اسمية: «رافقتِ الفتياتُ أمهاتِهنّ إلى السوقِ».",["الفتياتُ رافقْنَ أمهاتِهنّ إلى السوقِ.","الفتياتُ رافقوا أمهاتِهنّ إلى السوقِ.","الفتياتُ رافقتا أمهاتِهنّ إلى السوقِ."],0,"الاسم جمع مؤنث تقدّم على الفعل فاتصلت بالفعل نون النسوة: رافقْنَ."),
+mc("حوّل الجملة الاسمية إلى فعلية: «المهندسونَ صمّموا الجسرَ».",["صمّمَ المهندسونَ الجسرَ.","صمّموا المهندسونَ الجسرَ.","صمّمتِ المهندسونَ الجسرَ."],0,"عندما يتقدّم الفعل على الفاعل الجمع يبقى مفردًا: صمّمَ المهندسونَ."),
+sp(SP,"الجنديانِ دافعَ عن الوطنِ بشجاعةٍ.","دافعَ","دافعا","الفعل جاء بعد المثنى (الجنديانِ) فيجب أن يطابقه: دافعا."),
+sp("رسالة العصابة الأولى فيها كلمة مزوّرة. اضغط عليها:","خرجوا الرجالُ من المتحفِ قبلَ الفجرِ.","خرجوا","خرجَ","الفعل تقدّم على الفاعل الجمع فيبقى مفردًا: خرجَ الرجالُ."),
+cu(["الدليل الأول: الفاعل جمع مؤنث سالم.","الدليل الثاني: الفعل ماضٍ جاء بعد الفاعل."],"أيّ جملة تطابق الدليلين؟",["الطالباتُ نجحْنَ في المسابقةِ.","الطالباتُ نجحوا في المسابقةِ.","الطالباتُ نجحا في المسابقةِ."],0,"الفعل جاء بعد جمع المؤنث فاتصلت به نون النسوة: نجحْنَ.")
+],
+/* 2 نائب الفاعل */
+[
+mc("في جملة «كُتِبَ الدرسُ على السبورةِ»، ما نائب الفاعل؟",["الدرسُ","كُتِبَ","السبورةِ"],0,"«الدرسُ» اسم مرفوع جاء بعد فعل مبني للمجهول (كُتِبَ) فهو نائب فاعل."),
+mc("أيّ الأفعال الآتية مبني للمجهول؟",["فُتِحَ","فَتَحَ","يَفتحُ"],0,"«فُتِحَ»: ضُمّ أوله وكُسر ما قبل آخره، فهو ماضٍ مبني للمجهول."),
+mc("في جملة «يُرفَعُ العلمُ في الصباحِ»، ما نائب الفاعل؟",["العلمُ","الصباحِ","يُرفَعُ"],0,"«العلمُ» مرفوع بعد الفعل المبني للمجهول (يُرفَعُ) فهو نائب فاعل."),
+mc("ما علامة رفع نائب الفاعل في جملة «حُفِظَ القرآنُ»؟",["الضمة","الفتحة","الكسرة"],0,"«القرآنُ» نائب فاعل مرفوع وعلامة رفعه الضمة الظاهرة."),
+tf("نائب الفاعل يكون منصوبًا دائمًا.",false,"خطأ؛ نائب الفاعل مرفوع دائمًا مثل الفاعل."),
+mc("ابنِ الفعل الماضي «شَرِبَ» للمجهول:",["شُرِبَ","شَرُبَ","شُرَبَ"],0,"نضمّ أول الماضي ونكسر ما قبل آخره: شُرِبَ."),
+mc("ابنِ الفعل المضارع «يَكتُبُ» للمجهول:",["يُكتَبُ","يَكتُبُ","يُكتِبُ"],0,"نضمّ أول المضارع ونفتح ما قبل آخره: يُكتَبُ."),
+mc("كيف صيغ الفعل في جملة «يُزرَعُ القمحُ في الحقولِ»؟",["مضارع: ضُمّ أوله وفُتح ما قبل آخره","ماضٍ: ضُمّ أوله وكُسر ما قبل آخره","مضارع: فُتح أوله وضُمّ ما قبل آخره"],0,"«يُزرَعُ» مضارع مبني للمجهول: ضمّ أوله وفتح ما قبل آخره."),
+mc("كيف صيغ الفعل في جملة «سُمِعَ الأذانُ من بعيدٍ»؟",["ماضٍ: ضُمّ أوله وكُسر ما قبل آخره","مضارع: ضُمّ أوله وفُتح ما قبل آخره","ماضٍ: فُتح أوله وكُسر ما قبل آخره"],0,"«سُمِعَ» ماضٍ مبني للمجهول: ضمّ أوله وكسر ما قبل آخره."),
+fl("___ الطعامُ في المطبخِ.",["طُبِخَ","طَبَخَ","طَبِخَ"],0,"لم يُذكر الفاعل، و«الطعامُ» مرفوع، فالفعل مبني للمجهول: طُبِخَ."),
+mc("ابنِ الفعل للمجهول: «أعدَّ الطباخُ طعامًا لذيذًا».",["أُعِدَّ طعامٌ لذيذٌ.","أُعِدَّ طعامًا لذيذًا.","أَعَدَّ طعامٌ لذيذٌ."],0,"حذفنا الفاعل، وبنينا الفعل للمجهول (أُعِدَّ)، ورفعنا المفعول به فصار نائب فاعل: طعامٌ."),
+cl("صنّف الأفعال الآتية:",["مبني للمعلوم","مبني للمجهول"],[["كَسَرَ",0],["كُسِرَ",1],["يُقرَأُ",1],["يَقرَأُ",0],["فُهِمَ",1],["سَمِعَ",0]],"المبني للمجهول ماضيه مضموم الأول مكسور ما قبل الآخر (كُسِرَ، فُهِمَ)، ومضارعه مضموم الأول مفتوح ما قبل الآخر (يُقرَأُ)."),
+mc("في جملة «يُنظَّفُ الشارعُ كلَّ أسبوعٍ»، ما نائب الفاعل؟",["الشارعُ","أسبوعٍ","كلَّ"],0,"«الشارعُ» مرفوع بعد الفعل المبني للمجهول، فهو نائب فاعل."),
+mc("ابنِ الفعل للمجهول: «يكتبُ المعلمُ الدرسَ على السبورةِ».",["يُكتَبُ الدرسُ على السبورةِ.","يُكتَبُ الدرسَ على السبورةِ.","يَكتُبُ الدرسُ على السبورةِ."],0,"حذفنا الفاعل، وصار المفعول به «الدرسُ» نائب فاعل مرفوعًا."),
+mc("ابنِ الفعل للمجهول: «بشّرَ اللهُ المؤمنَ الصادقَ بالجنةِ».",["بُشِّرَ المؤمنُ الصادقُ بالجنةِ.","بُشِّرَ المؤمنَ الصادقَ بالجنةِ.","بَشَّرَ المؤمنُ الصادقُ بالجنةِ."],0,"«المؤمنُ» نائب فاعل مرفوع، وصفته «الصادقُ» تتبعه في الرفع."),
+sp(SP,"فُتِحَ البابَ بهدوءٍ في منتصفِ الليلِ.","البابَ","البابُ","«الباب» نائب فاعل بعد الفعل المبني للمجهول، فهو مرفوع: البابُ."),
+mc("ما إعراب «سورُ» في جملة «تُلِيَتْ سورُ القرآنِ بخشوعٍ»؟",["نائب فاعل مرفوع وعلامة رفعه الضمة","فاعل مرفوع وعلامة رفعه الضمة","مفعول به منصوب وعلامة نصبه الفتحة"],0,"«تُلِيَتْ» فعل مبني للمجهول، و«سورُ» نائب فاعل مرفوع بالضمة."),
+mc("ابنِ الفعل للمجهول: «كتبَ اللهُ الصيامَ على المسلمينَ».",["كُتِبَ الصيامُ على المسلمينَ.","كُتِبَ الصيامَ على المسلمينَ.","كَتَبَ الصيامُ على المسلمينَ."],0,"بُني الفعل للمجهول (كُتِبَ)، وصار «الصيامُ» نائب فاعل مرفوعًا."),
+cu(["الدليل الأول: الفعل مضارع مبني للمجهول.","الدليل الثاني: نائب الفاعل مرفوع بالضمة."],"أيّ جملة تطابق الدليلين؟",["يُحترَمُ القانونُ في بلادي.","احتُرِمَ القانونُ في بلادي.","يحترمُ المواطنُ القانونَ."],0,"«يُحترَمُ» مضارع مبني للمجهول، و«القانونُ» نائب فاعل مرفوع بالضمة."),
+sp("قال المفتش: «في تقرير الحارس كلمة مزوّرة». اضغط عليها:","شُوهِدَ اللصَّ قربَ المكتبةِ.","اللصَّ","اللصُّ","«اللص» نائب فاعل بعد الفعل المبني للمجهول (شُوهِدَ)، فهو مرفوع: اللصُّ.")
+],
+/* 3 المثنى */
+[
+mc("ما مثنى كلمة «متحف»؟",["متحفانِ","متاحفُ","متحفونَ"],0,"المثنى نزيد على المفرد ألفًا ونونًا: متحفانِ."),
+fl("اشتركَ ___ في المسابقةِ.",["الطالبانِ","الطالبَيْنِ","الطالبونَ"],0,"«الطالبانِ» فاعل مرفوع وعلامة رفعه الألف لأنه مثنى."),
+mc("ما علامة رفع المثنى؟",["الألف","الواو","الضمة"],0,"المثنى يُرفع بالألف: جاءَ الشاهدانِ."),
+fl("زرتُ ___ في المنامةِ.",["متحفَيْنِ","متحفانِ","متحفٌ"],0,"«متحفَيْنِ» مفعول به منصوب وعلامة نصبه الياء لأنه مثنى."),
+tf("يُجرّ المثنى بالياء.",true,"صحيح؛ المثنى يُنصب ويُجرّ بالياء: سلّمتُ على الصديقَيْنِ."),
+mc("ما إعراب «العلَمَيْنِ» في جملة «كرّمتُ العلَمَيْنِ المخلصَيْنِ»؟",["مفعول به منصوب وعلامة نصبه الياء لأنه مثنى","فاعل مرفوع وعلامة رفعه الألف","اسم مجرور وعلامة جره الياء"],0,"وقع الفعل على «العلَمَيْنِ» فهو مفعول به منصوب بالياء لأنه مثنى."),
+mc("حوّل إلى المثنى: «سلّمتُ على الولدِ».",["سلّمتُ على الولدَيْنِ.","سلّمتُ على الولدانِ.","سلّمتُ على الأولادِ."],0,"المثنى بعد حرف الجر مجرور بالياء: الولدَيْنِ."),
+mc("حوّل إلى المثنى: «يصلّي المسلمُ في المسجدِ».",["يصلّي المسلمانِ في المسجدِ.","يصلّيانِ المسلمانِ في المسجدِ.","يصلّي المسلمَيْنِ في المسجدِ."],0,"«المسلمانِ» فاعل مرفوع بالألف، والفعل قبله يبقى مفردًا."),
+mc("حوّل إلى المثنى: «فازتِ الطالبةُ في مسابقةِ الرسمِ».",["فازتِ الطالبتانِ في مسابقةِ الرسمِ.","فازتِ الطالبتَيْنِ في مسابقةِ الرسمِ.","فازتا الطالبتانِ في مسابقةِ الرسمِ."],0,"«الطالبتانِ» فاعل مرفوع بالألف، والفعل المتقدّم يبقى مفردًا."),
+mc("حوّل ما تحته خط إلى مثنى: «قرأ محمدٌ سورةً من القرآنِ».",["سورتَيْنِ","سورتانِ","سورًا"],0,"«سورتَيْنِ» مفعول به منصوب وعلامة نصبه الياء لأنه مثنى."),
+cl("صنّف الجمل بحسب موقع المثنى من الإعراب:",["مرفوع","منصوب","مجرور"],[["حضرَ المعلمانِ.",0],["الصديقانِ وفيّانِ.",0],["شكرتُ المعلمَيْنِ.",1],["اشتريتُ كتابَيْنِ.",1],["مررتُ بالبيتَيْنِ.",2],["جلستُ بينَ الأخوَيْنِ.",2]],"المثنى المرفوع بالألف (المعلمانِ، الصديقانِ)، والمنصوب بالياء (المعلمَيْنِ، كتابَيْنِ)، والمجرور بالياء (البيتَيْنِ، الأخوَيْنِ)."),
+fl("شاهدتُ ___ يحلّقانِ في السماءِ.",["طائرَيْنِ","طائرانِ","طيورٌ"],0,"«طائرَيْنِ» مفعول به منصوب وعلامة نصبه الياء لأنه مثنى."),
+mc("ما إعراب «المعلمَيْنِ» في جملة «أثنى المديرُ على المعلمَيْنِ»؟",["اسم مجرور وعلامة جره الياء لأنه مثنى","مفعول به منصوب وعلامة نصبه الياء","فاعل مرفوع وعلامة رفعه الألف"],0,"سبقه حرف الجر (على) فهو اسم مجرور بالياء لأنه مثنى."),
+sp(SP,"نجحَ اللاعبَيْنِ في السباقِ.","اللاعبَيْنِ","اللاعبانِ","«اللاعب» هنا فاعل، والمثنى يُرفع بالألف: اللاعبانِ."),
+sp(SP,"اشتريتُ قلمانِ من المكتبةِ.","قلمانِ","قلمَيْنِ","«قلم» هنا مفعول به، والمثنى يُنصب بالياء: قلمَيْنِ."),
+mc("ما إعراب «الفائزانِ» في جملة «صعدَ الفائزانِ إلى المنصةِ»؟",["فاعل مرفوع وعلامة رفعه الألف لأنه مثنى","مفعول به منصوب وعلامة نصبه الياء","نائب فاعل مرفوع وعلامة رفعه الضمة"],0,"«الفائزانِ» قاما بالصعود فهو فاعل مرفوع بالألف."),
+mc("في أيّ جملة جاء المثنى مجرورًا؟",["مررتُ بالحديقتَيْنِ.","أزهرتِ الحديقتانِ.","رأيتُ الحديقتَيْنِ."],0,"«بالحديقتَيْنِ» سبقها حرف الجر (الباء) فهي مجرورة بالياء."),
+mc("حوّل الاسمين إلى مثنى: «كتبَ الطالبُ قصةً».",["كتبَ الطالبانِ قصتَيْنِ.","كتبا الطالبانِ قصتانِ.","كتبَ الطالبَيْنِ قصتَيْنِ."],0,"الفاعل المثنى يُرفع بالألف (الطالبانِ)، والمفعول به المثنى يُنصب بالياء (قصتَيْنِ)."),
+cu(["الدليل الأول: في الجملة مثنى.","الدليل الثاني: المثنى منصوب لأنه مفعول به."],"أيّ جملة تطابق الدليلين؟",["استقبلَ المديرُ الحارسَيْنِ.","عادَ الحارسانِ إلى المتحفِ.","مررتُ بالحارسَيْنِ."],0,"«الحارسَيْنِ» في الجملة الأولى مفعول به منصوب بالياء، أما في الثالثة فمجرور بحرف الجر."),
+sp("شهادة الشاهدَيْن فيها كلمة مزوّرة. اضغط عليها:","رأينا رجلانِ يحملانِ صندوقًا ثقيلًا.","رجلانِ","رجلَيْنِ","«رجل» هنا مفعول به للفعل (رأينا)، والمثنى يُنصب بالياء: رجلَيْنِ.")
+],
+/* 4 جمع المذكر السالم */
+[
+mc("ما جمع المذكر السالم لكلمة «مهندس»؟",["مهندسونَ","مهندساتٌ","مهاندسُ"],0,"نزيد على المفرد واوًا ونونًا دون تغيير: مهندسونَ."),
+mc("ما علامة رفع جمع المذكر السالم؟",["الواو","الألف","الياء"],0,"جمع المذكر السالم يُرفع بالواو: نجحَ المجتهدونَ."),
+fl("___ قادمونَ من مكةَ المكرمةِ.",["المسافرونَ","المسافرينَ","المسافرَيْنِ"],0,"«المسافرونَ» مبتدأ مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم."),
+fl("نرجو الخيرَ للـ___ على حمايةِ الوطنِ.",["ساهرينَ","ساهرونَ","ساهرانِ"],0,"سبقته اللام (حرف جر) فهو مجرور بالياء: للساهرينَ."),
+mc("أيّ الكلمات الآتية جمع مذكر سالم؟",["الفائزونَ","الرجالُ","الطالباتُ"],0,"«الفائزونَ» جمع مذكر سالم بزيادة الواو والنون على المفرد (الفائز)."),
+mc("حوّل إلى جمع المذكر السالم: «الرسّامُ ماهرٌ في عملِه».",["الرسّامونَ ماهرونَ في عملِهم.","الرسّامينَ ماهرينَ في عملِهم.","الرسّامونَ ماهرٌ في عملِهم."],0,"المبتدأ والخبر مرفوعان، وجمع المذكر السالم يُرفع بالواو."),
+mc("حوّل إلى جمع المذكر السالم: «شكرتُ المعلّمَ على جهدِه».",["شكرتُ المعلّمينَ على جهدِهم.","شكرتُ المعلّمونَ على جهدِهم.","شكرتُ المعلّماتِ على جهدِهم."],0,"«المعلّمينَ» مفعول به منصوب وعلامة نصبه الياء."),
+mc("ما إعراب «المجتهدينَ» في جملة «أثنيتُ على المجتهدينَ»؟",["اسم مجرور وعلامة جره الياء لأنه جمع مذكر سالم","مفعول به منصوب وعلامة نصبه الياء","فاعل مرفوع وعلامة رفعه الواو"],0,"سبقه حرف الجر (على) فهو مجرور بالياء."),
+mc("ما إعراب «المسافرونَ» في جملة «توجّهَ المسافرونَ إلى الطائرةِ»؟",["فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم","مبتدأ مرفوع وعلامة رفعه الضمة","مفعول به منصوب وعلامة نصبه الياء"],0,"«المسافرونَ» قاموا بالتوجّه فهم فاعل مرفوع بالواو."),
+cl("صنّف الجمل بحسب علامة جمع المذكر السالم:",["مرفوع بالواو","منصوب أو مجرور بالياء"],[["فازَ المتسابقونَ.",0],["المواطنونَ يحبّونَ وطنَهم.",0],["كافأتُ المتفوقينَ.",1],["سلّمتُ على الزائرينَ.",1]],"يُرفع جمع المذكر السالم بالواو، ويُنصب ويُجرّ بالياء."),
+fl("إنّ اللهَ يحبُّ ___.",["المحسنينَ","المحسنونَ","المحسنانِ"],0,"«المحسنينَ» مفعول به للفعل (يحبُّ)، منصوب بالياء لأنه جمع مذكر سالم."),
+fl("___ يعملونَ بجدٍّ في المصنعِ.",["العاملونَ","العاملينَ","العاملَيْنِ"],0,"«العاملونَ» مبتدأ مرفوع بالواو لأنه جمع مذكر سالم."),
+tf("كلمة «المعلّمينَ» في جملة «احترمتُ المعلّمينَ» منصوبة بالياء.",true,"صحيح؛ هي مفعول به منصوب وعلامة نصبه الياء لأنها جمع مذكر سالم."),
+sp(SP,"استقبلَ المديرُ الزائرونَ بابتسامةٍ.","الزائرونَ","الزائرينَ","«الزائرين» مفعول به، وجمع المذكر السالم يُنصب بالياء."),
+sp(SP,"الموظفينَ يعملونَ بجدٍّ في المتحفِ.","الموظفينَ","الموظفونَ","«الموظفون» مبتدأ مرفوع، وجمع المذكر السالم يُرفع بالواو."),
+mc("ما إعراب «المؤمنينَ» في جملة «بشّرِ المؤمنينَ بالخيرِ»؟",["مفعول به منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم","اسم مجرور وعلامة جره الياء","فاعل مرفوع وعلامة رفعه الواو"],0,"وقع عليهم فعل التبشير فهم مفعول به منصوب بالياء."),
+mc("في أيّ جملة جاء جمع المذكر السالم مجرورًا؟",["دعوتُ للمخلصينَ بالتوفيقِ.","شكرتُ المخلصينَ على عملِهم.","المخلصونَ صادقونَ."],0,"«للمخلصينَ» سبقتها اللام (حرف جر) فهي مجرورة بالياء."),
+mc("حوّل إلى الجمع: «الموظفُ المنضبطُ يحضرُ مبكرًا».",["الموظفونَ المنضبطونَ يحضرونَ مبكرًا.","الموظفينَ المنضبطينَ يحضرونَ مبكرًا.","الموظفونَ المنضبطونَ يحضرُ مبكرًا."],0,"المبتدأ وصفته مرفوعان بالواو، والفعل بعد الجمع يطابقه بواو الجماعة."),
+cu(["الدليل الأول: في الجملة جمع مذكر سالم.","الدليل الثاني: الجمع منصوب لأنه مفعول به."],"أيّ جملة تطابق الدليلين؟",["ساعدَ الشرطيُّ المسافرينَ.","سألتُ عن المسافرينَ.","وصلَ المسافرونَ إلى المطارِ."],0,"«المسافرينَ» في الجملة الأولى مفعول به منصوب بالياء، وفي الثانية مجرور بحرف الجر."),
+sp("في سجلّ الموظفين كلمة مزوّرة. اضغط عليها:","يبحثُ المحققينَ عن الأدلةِ في المتحفِ.","المحققينَ","المحققونَ","«المحققون» فاعل مرفوع، وجمع المذكر السالم يُرفع بالواو.")
+],
+/* 5 جمع المؤنث السالم */
+[
+mc("ما جمع المؤنث السالم لكلمة «طالبة»؟",["طالباتٌ","طلابٌ","طالبونَ"],0,"نحذف التاء ونزيد ألفًا وتاءً: طالبات."),
+fl("ذهبتِ ___ في رحلةٍ إلى المكتبةِ العامةِ.",["الطالباتُ","الطالباتَ","الطالباتِ"],0,"«الطالباتُ» فاعل مرفوع وعلامة رفعه الضمة."),
+mc("ما علامة نصب جمع المؤنث السالم؟",["الكسرة نيابةً عن الفتحة","الفتحة","الياء"],0,"جمع المؤنث السالم يُنصب بالكسرة نيابةً عن الفتحة: شكرتُ المعلماتِ."),
+fl("ركبَ التلاميذُ ___ للذهابِ إلى المدرسةِ.",["الحافلاتِ","الحافلاتَ","الحافلاتُ"],0,"«الحافلاتِ» مفعول به منصوب وعلامة نصبه الكسرة نيابةً عن الفتحة."),
+mc("أيّ الكلمات الآتية جمع مؤنث سالم؟",["المعلّماتُ","المعلّمونَ","الكتبُ"],0,"«المعلّماتُ» جمع بزيادة الألف والتاء على المفرد."),
+mc("حوّل المثنى إلى جمع مؤنث سالم: «منحتِ المديرةُ المتفوقتَيْنِ الجائزةَ».",["منحتِ المديرةُ المتفوقاتِ الجائزةَ.","منحتِ المديرةُ المتفوقاتَ الجائزةَ.","منحتِ المديرةُ المتفوقاتُ الجائزةَ."],0,"«المتفوقاتِ» مفعول به منصوب بالكسرة نيابةً عن الفتحة."),
+mc("ما إعراب «الطالباتِ» في جملة «رأيتُ الطالباتِ الخرّيجاتِ في الحفلِ»؟",["مفعول به منصوب وعلامة نصبه الكسرة نيابةً عن الفتحة","اسم مجرور وعلامة جره الكسرة","مفعول به منصوب وعلامة نصبه الفتحة"],0,"وقع عليهن فعل الرؤية فهن مفعول به، والجمع المؤنث يُنصب بالكسرة."),
+mc("ما إعراب «العاملاتِ» في جملة «تتطوّرُ البلادُ بالعاملاتِ المجدّاتِ»؟",["اسم مجرور وعلامة جره الكسرة","مفعول به منصوب وعلامة نصبه الكسرة","فاعل مرفوع وعلامة رفعه الضمة"],0,"سبقها حرف الجر (الباء) فهي اسم مجرور بالكسرة."),
+fl("زيّنّا ___ بالأعلامِ في العيدِ الوطنيِّ.",["الساحاتِ","الساحاتَ","الساحاتُ"],0,"«الساحاتِ» مفعول به منصوب بالكسرة نيابةً عن الفتحة."),
+cl("صنّف الجمل بحسب موقع جمع المؤنث السالم:",["مرفوع","منصوب","مجرور"],[["نجحتِ المتسابقاتُ.",0],["الممرضاتُ مخلصاتٌ.",0],["شكرتُ المعلماتِ.",1],["قرأتُ الصفحاتِ.",1],["سلّمتُ على الجدّاتِ.",2],["نظرتُ إلى اللوحاتِ.",2]],"يُرفع بالضمة، ويُنصب بالكسرة نيابةً عن الفتحة، ويُجرّ بالكسرة."),
+tf("جمع المؤنث السالم يُنصب بالفتحة.",false,"خطأ؛ يُنصب بالكسرة نيابةً عن الفتحة."),
+fl("كافأتِ المعلمةُ ___ المتميزاتِ.",["الطالباتِ","الطالباتُ","الطالباتَ"],0,"«الطالباتِ» مفعول به منصوب بالكسرة نيابةً عن الفتحة."),
+fl("___ ساهراتٌ على راحةِ المرضى.",["الممرضاتُ","الممرضاتِ","الممرضاتَ"],0,"«الممرضاتُ» مبتدأ مرفوع وعلامة رفعه الضمة."),
+sp(SP,"شاهدتُ اللوحاتَ الجميلةَ في المعرضِ.","اللوحاتَ","اللوحاتِ","«اللوحات» مفعول به، وجمع المؤنث السالم يُنصب بالكسرة: اللوحاتِ."),
+mc("حوّل المثنى إلى الجمع: «تفوّقتِ الطالبتانِ في الاختبارِ».",["تفوّقتِ الطالباتُ في الاختبارِ.","تفوّقْنَ الطالباتُ في الاختبارِ.","تفوّقتِ الطالباتِ في الاختبارِ."],0,"«الطالباتُ» فاعل مرفوع بالضمة، والفعل قبله يبقى مفردًا."),
+mc("ما إعراب «السياراتِ» في جملة «اشترى أبي السياراتِ الحديثةَ»؟",["مفعول به منصوب وعلامة نصبه الكسرة نيابةً عن الفتحة","اسم مجرور وعلامة جره الكسرة","مضاف إليه مجرور وعلامة جره الكسرة"],0,"«السياراتِ» وقع عليها فعل الشراء فهي مفعول به منصوب بالكسرة."),
+mc("في أيّ جملة جاء جمع المؤنث السالم مرفوعًا؟",["أُطلِقَتِ الصافراتُ في الملعبِ.","سمعتُ الصافراتِ في الملعبِ.","وصلتِ الرسائلُ إلى المدرسةِ."],0,"«الصافراتُ» نائب فاعل مرفوع بالضمة. أما «الرسائلُ» فجمع تكسير."),
+sp(SP,"المتطوّعاتِ يحافظْنَ على نظافةِ الحديقةِ.","المتطوّعاتِ","المتطوّعاتُ","«المتطوّعات» مبتدأ مرفوع، وعلامة رفعه الضمة: المتطوّعاتُ."),
+cu(["الدليل الأول: في الجملة جمع مؤنث سالم.","الدليل الثاني: علامته الكسرة لأنه منصوب."],"أيّ جملة تطابق الدليلين؟",["استقبلَ المتحفُ الزائراتِ.","حضرتِ الزائراتُ إلى المتحفِ.","سلّمتُ على الزائراتِ."],0,"«الزائراتِ» في الأولى مفعول به منصوب بالكسرة، وفي الثالثة مجرورة بحرف الجر."),
+sp("رسالة الراويات فيها كلمة مزوّرة. اضغط عليها:","خبّأنا المفتاحَ في إحدى الخزاناتَ.","الخزاناتَ","الخزاناتِ","«الخزانات» مضاف إليه مجرور، وعلامة جره الكسرة: الخزاناتِ.")
+],
+/* 6 جمع التكسير */
+[
+mc("ما جمع التكسير لكلمة «شجرة»؟",["أشجار","شجرات","شجرونَ"],0,"تغيّر بناء المفرد عند الجمع: شجرة ← أشجار."),
+mc("أيّ الكلمات الآتية جمع تكسير؟",["كُتُب","معلّمونَ","معلّمات"],0,"«كُتُب» تغيّر فيها بناء المفرد (كتاب) فهي جمع تكسير."),
+mc("ما مفرد كلمة «عصافير»؟",["عصفور","عصفورة","عصافر"],0,"مفرد «عصافير»: عصفور."),
+tf("جمع التكسير يتغيّر فيه بناء المفرد.",true,"صحيح؛ مثل: قلم ← أقلام، جبل ← جبال."),
+mc("ما جمع كلمة «جبل»؟",["جبال","جبلون","جبلات"],0,"جمع التكسير لكلمة جبل: جبال."),
+mc("ما إعراب «الأشجارُ» في جملة «تخضرُّ الأشجارُ في الربيعِ»؟",["فاعل مرفوع وعلامة رفعه الضمة","مبتدأ مرفوع وعلامة رفعه الواو","مفعول به منصوب وعلامة نصبه الفتحة"],0,"جمع التكسير يُعرب بالحركات الأصلية، و«الأشجارُ» فاعل مرفوع بالضمة."),
+mc("ما إعراب «عصافيرَ» في جملة «شاهدَ مازنٌ عصافيرَ فوقَ الشجرةِ»؟",["مفعول به منصوب وعلامة نصبه الفتحة","اسم مجرور وعلامة جره الكسرة","فاعل مرفوع وعلامة رفعه الضمة"],0,"وقع عليها فعل المشاهدة فهي مفعول به منصوب بالفتحة."),
+cl("صنّف الجموع الآتية:",["جمع مذكر سالم","جمع مؤنث سالم","جمع تكسير"],[["المهندسونَ",0],["المعلّمونَ",0],["الطائراتُ",1],["المكتباتُ",1],["المدنُ",2],["الأسواقُ",2]],"المذكر السالم بالواو والنون، والمؤنث السالم بالألف والتاء، والتكسير يتغيّر بناء مفرده."),
+mc("ما إعراب «النجومِ» في جملة «نظرتُ إلى النجومِ في الليلِ»؟",["اسم مجرور وعلامة جره الكسرة","مفعول به منصوب وعلامة نصبه الفتحة","اسم مجرور وعلامة جره الياء"],0,"سبقها حرف الجر (إلى) فهي مجرورة بالكسرة الظاهرة."),
+fl("تتزيّنُ ___ في العيدِ الوطنيِّ.",["الشوارعُ","الشوارعَ","الشوارعِ"],0,"«الشوارعُ» فاعل مرفوع وعلامة رفعه الضمة."),
+fl("اشترى التاجرُ ___ ثمينةً.",["جواهرَ","جواهرُ","جواهرِ"],0,"«جواهرَ» مفعول به منصوب وعلامة نصبه الفتحة."),
+mc("ما جمع كلمة «مفتاح»؟",["مفاتيح","مفتاحات","مفتاحون"],0,"جمع التكسير لكلمة مفتاح: مفاتيح."),
+mc("ما إعراب «الأطفالُ» في جملة «يجلسُ الأطفالُ حولَ الجدِّ»؟",["فاعل مرفوع وعلامة رفعه الضمة","مفعول به منصوب وعلامة نصبه الفتحة","فاعل مرفوع وعلامة رفعه الواو"],0,"«الأطفالُ» جمع تكسير، وهو فاعل مرفوع بالضمة الظاهرة."),
+mc("في أيّ جملة جاءت كلمة «النجوم» منصوبة؟",["رأيتُ النجومَ ساطعةً.","سطعتِ النجومُ في السماءِ.","اهتدى المسافرُ بالنجومِ."],0,"«النجومَ» مفعول به منصوب بالفتحة."),
+sp(SP,"قرأتُ الكتبُ المفيدةَ في الإجازةِ.","الكتبُ","الكتبَ","«الكتب» مفعول به، وجمع التكسير يُنصب بالفتحة: الكتبَ."),
+mc("ما نوع الجمع في كلمة «الرسائل» وما مفردها؟",["جمع تكسير، مفرده رسالة","جمع مؤنث سالم، مفرده رسالة","جمع تكسير، مفرده رسيل"],0,"«الرسائل» تغيّر فيها بناء المفرد (رسالة) فهي جمع تكسير، وليس فيها ألف وتاء مزيدتان."),
+mc("حوّل إلى الجمع: «زرتُ المسجدَ القديمَ».",["زرتُ المساجدَ القديمةَ.","زرتُ المساجدُ القديمةُ.","زرتُ المسجدونَ القدماءَ."],0,"«المساجدَ» جمع تكسير منصوب بالفتحة لأنه مفعول به."),
+sp(SP,"يقطفُ المزارعونَ الثمارِ من الأشجارِ.","الثمارِ","الثمارَ","«الثمار» مفعول به منصوب، وعلامة نصبه الفتحة: الثمارَ."),
+cu(["الدليل الأول: الكلمة جمع تكسير مرفوع.","الدليل الثاني: مفردها «تاجر»."],"أيّ جملة تطابق الدليلين؟",["اجتمعَ التجّارُ في السوقِ القديمِ.","سلّمتُ على التجّارِ في السوقِ القديمِ.","زارَ التجّارَ وفدٌ من الوزارةِ."],0,"«التجّارُ» في الأولى فاعل مرفوع بالضمة، أما في الثانية فمجرور، وفي الثالثة منصوب."),
+sp("في دفتر السوق كلمة مزوّرة. اضغط عليها:","خبّأَ اللصُّ الصناديقُ في المخزنِ.","الصناديقُ","الصناديقَ","«الصناديق» مفعول به، وجمع التكسير يُنصب بالفتحة: الصناديقَ.")
+],
+/* 7 ابن وابنة */
+[
+fl("عمرُ ___ الخطابِ ثاني الخلفاءِ الراشدينَ.",["بنُ","ابنُ"],0,"حُذفت الألف لأنها بين علمين، والخطاب أبو عمر."),
+fl("___ عمّي طبيبٌ ماهرٌ.",["ابنُ","بنُ"],0,"تثبت الألف لأن الكلمة في أول الكلام."),
+fl("يا ___ الوطنِ، اجتهدْ في دراستِك.",["بنَ","ابنَ"],0,"تُحذف الألف بعد «يا» النداء: يا بنَ الوطنِ."),
+tf("تُحذف ألف «ابن» إذا وقعت بين علمين ثانيهما أبٌ للأول.",true,"صحيح؛ مثل: خالدُ بنُ الوليدِ."),
+fl("ما أروعَ خطَّكِ يا ___ عمّي!",["بنةَ","ابنةَ"],0,"تُحذف الألف بعد «يا» النداء: يا بنةَ عمّي."),
+fl("ذهبتْ أختي مع ___ عمّتي إلى المنتزهِ.",["ابنةِ","بنةِ"],0,"تثبت الألف لأن الكلمة لم تقع بين علمين ولم تأتِ بعد النداء."),
+mc("لماذا حُذفت الألف في جملة «عثمانُ بنُ عفّانَ من المبشّرينَ بالجنةِ»؟",["لأنها بين علمين والثاني أبٌ للأول","لأنها جاءت بعد حرف نداء","لأنها في أول الجملة"],0,"عثمان وعفّان علمان، وعفّان أبو عثمان."),
+mc("لماذا حُذفت الألف في جملة «يا بنةَ الوطنِ سارعي إلى العلمِ»؟",["لأنها جاءت بعد «يا» النداء","لأنها بين علمين","لأنها مثنّاة"],0,"تُحذف ألف ابنة بعد حرف النداء «يا»."),
+fl("أخي و___ أختي ذهبا إلى العمرةِ.",["ابنُ","بنُ"],0,"تثبت الألف لأن الكلمة لم تقع بين علمين."),
+fl("خالدُ ___ الوليدِ قائدٌ شجاعٌ.",["بنُ","ابنُ"],0,"تُحذف الألف لأنها بين علمين، والوليد أبو خالد."),
+cl("صنّف: هل حُذفت الألف أم ثبتت؟",["حذف الألف","إثبات الألف"],[["زيدُ بنُ ثابتٍ",0],["يا بنَ الإسلامِ",0],["ابنُ الجيرانِ مهذّبٌ",1],["محمدٌ ابنُ أخي",1]],"تُحذف بين علمين ثانيهما أب للأول، وبعد النداء. وتثبت في أول الكلام، وإذا لم تقع بين علمين."),
+mc("ما سبب ثبوت الألف في جملة «الطالبُ ابنُ مدرستِه البارُّ»؟",["لم تقع بين علمين","جاءت بعد حرف نداء","وقعت بين علمين"],0,"«الطالب» و«مدرسته» ليسا علمين، فتثبت الألف."),
+fl("هذا أحمدُ ___ صديقِ أبي.",["ابنُ","بنُ"],0,"تثبت الألف لأن الاسم الثاني (صديق) ليس علمًا."),
+sp(SP,"اشتهرَ الخليفةُ عمرُ ابنُ عبدِ العزيزِ بالعدلِ.","ابنُ","بنُ","تُحذف الألف لأنها بين علمين، وعبد العزيز أبو عمر: عمرُ بنُ عبدِ العزيزِ."),
+sp(SP,"أنتِ بنةُ الكرامِ المعروفةُ بحسنِ أخلاقِها.","بنةُ","ابنةُ","تثبت الألف لأن الكلمة لم تقع بين علمين ولم تسبقها «يا»: ابنةُ الكرامِ."),
+fl("يوسفُ ___ يعقوبَ عليهما السلامُ.",["بنُ","ابنُ"],0,"تُحذف الألف لأنها بين علمين، ويعقوب أبو يوسف."),
+mc("أيّ الجمل الآتية مكتوبة كتابة صحيحة؟",["ابنا عمّي يدرسانِ في الجامعةِ.","بنا عمّي يدرسانِ في الجامعةِ.","إبنا عمّي يدرسانِ في الجامعةِ."],0,"تثبت الألف إذا كانت الكلمة مثنّاة، وهمزتها همزة وصل."),
+mc("لماذا ثبتت الألف في جملة «ابنُ سينا عالمٌ مشهورٌ»؟",["لأنها في أول الكلام","لأنها بين علمين","لأنها جاءت بعد النداء"],0,"تثبت ألف «ابن» إذا جاءت في أول الكلام أو السطر."),
+cu(["الدليل الأول: الكلمة جاءت بعد حرف النداء «يا».","الدليل الثاني: الكلمة مؤنثة."],"أيّ كتابة تطابق الدليلين؟",["يا بنةَ البحرينِ","يا ابنةَ البحرينِ","يا بنَ البحرينِ"],0,"بعد النداء تُحذف الألف، والمؤنث «ابنة»: يا بنةَ البحرينِ."),
+sp("في سجلّ العائلات اسم مزوّر. اضغط على الكلمة الخاطئة:","الحارسُ سالمُ ابنُ راشدٍ يعمل في المتحفِ.","ابنُ","بنُ","تُحذف الألف لأنها بين علمين، وراشد أبو سالم: سالمُ بنُ راشدٍ.")
+],
+/* 8 همزة الوصل والقطع */
+[
+mc("ما نوع الهمزة في الفعل «أكرمَ»؟",["همزة قطع","همزة وصل"],0,"«أكرمَ» ماضٍ رباعي، فهمزته همزة قطع."),
+mc("ما نوع الهمزة في الفعل «انتصرَ»؟",["همزة وصل","همزة قطع"],0,"«انتصرَ» ماضٍ خماسي، فهمزته همزة وصل."),
+mc("ما نوع الهمزة في كلمة «الشمس»؟",["همزة وصل","همزة قطع"],0,"همزة (أل) التعريف همزة وصل."),
+mc("ما نوع الهمزة في الضمير «أنا»؟",["همزة قطع","همزة وصل"],0,"همزة الضمائر همزة قطع: أنا، أنتَ، أنتم."),
+tf("همزة القطع تُنطق دائمًا في أول الكلام ووسطه.",true,"صحيح؛ همزة القطع تُنطق دائمًا وتُكتب على الألف أو تحتها."),
+fl("___ إلى النصائحِ جيّدًا.",["استمعْ","إستمعْ","أستمعْ"],0,"«استمعْ» أمر من الخماسي (استمعَ) فهمزته همزة وصل."),
+fl("___ على ممتلكاتِ بلدي.",["أحافظُ","احافظُ"],0,"المضارع المبدوء بهمزة المتكلم همزته همزة قطع: أحافظُ."),
+fl("___ الكشّافةُ النارَ في المخيمِ.",["أشعلَ","اشعلَ","إشعلَ"],0,"«أشعلَ» ماضٍ رباعي فهمزته همزة قطع."),
+cl("صنّف الكلمات بحسب نوع الهمزة:",["همزة وصل","همزة قطع"],[["استخراج",0],["اجتماع",0],["انطلق",0],["إكرام",1],["أخبر",1],["أسرع",1]],"مصدر الخماسي والسداسي وماضيهما بهمزة وصل، والرباعي ماضيه ومصدره بهمزة قطع."),
+fl("___ في دروسِك يا بطلُ.",["اجتهدْ","إجتهدْ","أجتهدْ"],0,"«اجتهدْ» أمر من الخماسي (اجتهدَ) فهمزته همزة وصل."),
+fl("___ عملَك قبلَ موعدِه.",["أتقِنْ","اتقِنْ","إتقِنْ"],0,"«أتقِنْ» أمر من الرباعي (أتقنَ) فهمزته همزة قطع مفتوحة."),
+mc("ما نوع الهمزة في كلمة «اسم»؟",["همزة وصل","همزة قطع"],0,"«اسم» من الأسماء التي همزتها همزة وصل."),
+mc("ما نوع الهمزة في حرف الجر «إلى»؟",["همزة قطع","همزة وصل"],0,"همزة الحروف همزة قطع، مثل: إلى، أنْ، إنّ."),
+mc("مصدر الفعل الرباعي «أرسلَ» هو «إرسال». ما نوع همزته؟",["همزة قطع","همزة وصل"],0,"مصدر الفعل الرباعي همزته همزة قطع: إرسال."),
+sp(SP,"إستيقظَ الحارسُ مبكرًا.","إستيقظَ","استيقظَ","«استيقظ» ماضٍ سداسي، فهمزته همزة وصل لا تُكتب: استيقظَ."),
+sp(SP,"اعلنَ المديرُ أسماءَ الفائزينَ.","اعلنَ","أعلنَ","«أعلن» ماضٍ رباعي، فهمزته همزة قطع: أعلنَ."),
+mc("أثبتِ الهمزة في مكانها الصحيح: «ابداع»",["إبداع","ابداع","أبداع"],0,"«إبداع» مصدر الرباعي (أبدعَ)، فهمزته همزة قطع مكسورة."),
+mc("أيّ الكلمات الآتية كُتبت همزتها خطأً؟",["إنطلاق","إكرام","انتصار"],0,"«انطلاق» مصدر خماسي فهمزته همزة وصل لا تُكتب."),
+cu(["الدليل الأول: الكلمة فعل أمر.","الدليل الثاني: ماضيه خماسي هو «اجتمعَ»."],"كيف تُكتب الكلمة؟",["اجتمِعوا","إجتمِعوا","أجتمِعوا"],0,"أمر الخماسي همزته همزة وصل لا تُكتب: اجتمِعوا."),
+sp("على باب المخزن عبارة فيها كلمة مزوّرة. اضغط عليها:","رأى الحارسُ إمرأةً غامضةً قربَ البابِ.","إمرأةً","امرأةً","«امرأة» من الأسماء التي همزتها همزة وصل: امرأةً.")
+],
+/* 9 غرفة الأرشيف */
+[
+mc("ما نوع الجمع في كلمة «المسافرونَ»؟",["جمع مذكر سالم","جمع مؤنث سالم","جمع تكسير"],0,"زيدت الواو والنون على المفرد (المسافر) دون تغيير."),
+mc("في جملة «فُتِحَتِ الأبوابُ»، ما نائب الفاعل؟",["الأبوابُ","فُتِحَتِ","لا يوجد"],0,"«الأبوابُ» مرفوع بعد الفعل المبني للمجهول، فهو نائب فاعل."),
+fl("الطالبانِ ___ الدرسَ.",["فهما","فهمَ","فهموا"],0,"الفعل جاء بعد المثنى فطابقه بألف الاثنين."),
+mc("ما مثنى كلمة «حديقة» في حالة النصب؟",["حديقتَيْنِ","حديقتانِ","حدائقَ"],0,"المثنى يُنصب بالياء: حديقتَيْنِ."),
+tf("يُعرب جمع التكسير بالحركات الأصلية.",true,"صحيح؛ يُرفع بالضمة، ويُنصب بالفتحة، ويُجرّ بالكسرة."),
+mc("في جملة «كُرِّمَ المتفوقونَ»، ما علامة رفع نائب الفاعل؟",["الواو","الضمة","الألف"],0,"«المتفوقونَ» جمع مذكر سالم، فهو نائب فاعل مرفوع بالواو."),
+mc("ما إعراب «الطالباتُ» في جملة «كُوفِئَتِ الطالباتُ المتميزاتُ»؟",["نائب فاعل مرفوع وعلامة رفعه الضمة","فاعل مرفوع وعلامة رفعه الضمة","مفعول به منصوب وعلامة نصبه الكسرة"],0,"الفعل «كُوفِئَتِ» مبني للمجهول، و«الطالباتُ» نائب فاعل مرفوع بالضمة."),
+mc("ما إعراب «الضيفَيْنِ» في جملة «استقبلَ المديرُ الضيفَيْنِ»؟",["مفعول به منصوب وعلامة نصبه الياء لأنه مثنى","اسم مجرور وعلامة جره الياء","مفعول به منصوب وعلامة نصبه الفتحة"],0,"وقع عليهما فعل الاستقبال، والمثنى يُنصب بالياء."),
+fl("يُكرَّمُ ___ في نهايةِ العامِ.",["المجتهدونَ","المجتهدينَ","المجتهدَيْنِ"],0,"«المجتهدونَ» نائب فاعل مرفوع بالواو لأنه جمع مذكر سالم."),
+cl("صنّف الجمل بحسب علامة إعراب ما فيها من مثنى أو جمع:",["الألف","الواو","الياء"],[["جاءَ الضيفانِ.",0],["حضرَ الحكمانِ.",0],["نجحَ المجتهدونَ.",1],["الصائمونَ صابرونَ.",1],["شكرتُ العاملينَ.",2],["سلّمتُ على الحارسَيْنِ.",2]],"المثنى المرفوع بالألف، وجمع المذكر السالم المرفوع بالواو، والمنصوب أو المجرور منهما بالياء."),
+fl("المعلّماتُ ___ الطالباتِ بالقراءةِ.",["نصحْنَ","نصحتِ","نصحوا"],0,"الفعل جاء بعد جمع المؤنث فاتصلت به نون النسوة."),
+mc("حوّل إلى الجمع واجعل الجملة اسمية: «شرحَ المعلّمُ الدرسَ».",["المعلّمونَ شرحوا الدرسَ.","المعلّمينَ شرحوا الدرسَ.","المعلّمونَ شرحَ الدرسَ."],0,"المبتدأ جمع مذكر سالم مرفوع بالواو، والفعل بعده يطابقه بواو الجماعة."),
+mc("ما إعراب «المعلّمانِ» في جملة «يُحترَمُ المعلّمانِ في المدرسةِ»؟",["نائب فاعل مرفوع وعلامة رفعه الألف لأنه مثنى","فاعل مرفوع وعلامة رفعه الألف","مبتدأ مرفوع وعلامة رفعه الألف"],0,"الفعل «يُحترَمُ» مبني للمجهول، فما بعده نائب فاعل مرفوع بالألف."),
+sp(SP,"شُوهِدَتِ الطائراتَ في السماءِ.","الطائراتَ","الطائراتُ","«الطائرات» نائب فاعل مرفوع، وعلامة رفعه الضمة: الطائراتُ."),
+sp(SP,"كافأَ المديرُ العاملونَ المخلصينَ.","العاملونَ","العاملينَ","«العاملين» مفعول به منصوب بالياء لأنه جمع مذكر سالم."),
+mc("ابنِ الفعل للمجهول: «ينظّمُ الطلابُ الحفلَ».",["يُنظَّمُ الحفلُ.","يُنظَّمُ الحفلَ.","يَنظُمُ الحفلُ."],0,"المضارع المبني للمجهول: ضمّ أوله وفتح ما قبل آخره، ويرتفع المفعول به نائبًا عن الفاعل."),
+mc("حوّل الاسمين إلى مثنى: «زارَ السائحُ المتحفَ».",["زارَ السائحانِ المتحفَيْنِ.","زارا السائحانِ المتحفانِ.","زارَ السائحَيْنِ المتحفَيْنِ."],0,"الفعل قبل المثنى مفرد، والفاعل مرفوع بالألف، والمفعول به منصوب بالياء."),
+mc("أيّ الجمل الآتية صحيحة تمامًا؟",["الطالباتُ المجتهداتُ يحضرْنَ مبكرًا.","الطالباتِ المجتهداتِ يحضرْنَ مبكرًا.","الطالباتُ المجتهداتُ يحضرُ مبكرًا."],0,"المبتدأ وصفته مرفوعان بالضمة، والفعل بعد جمع المؤنث تتصل به نون النسوة."),
+cu(["الدليل الأول: في الجملة نائب فاعل.","الدليل الثاني: نائب الفاعل جمع مذكر سالم.","الدليل الثالث: الفعل مضارع."],"أيّ جملة تطابق الأدلة الثلاثة؟",["يُستقبَلُ الفائزونَ بالتصفيقِ.","استُقبِلَ الفائزونَ بالتصفيقِ.","يُستقبَلُ الفائزانِ بالتصفيقِ."],0,"«يُستقبَلُ» مضارع مبني للمجهول، و«الفائزونَ» نائب فاعل جمع مذكر سالم."),
+sp("في تقرير الأرشيف كلمة مزوّرة. اضغط عليها:","الحارسانِ نامَ في غرفةِ المراقبةِ.","نامَ","ناما","الفعل جاء بعد المثنى فيجب أن يطابقه: الحارسانِ ناما.")
+],
+/* 10 المواجهة الأخيرة */
+[
+mc("ما نوع الهمزة في كلمة «استقبال»؟",["همزة وصل","همزة قطع"],0,"«استقبال» مصدر الفعل السداسي (استقبلَ)، فهمزته همزة وصل."),
+mc("ما جمع المذكر السالم لكلمة «رسّام» في حالة الرفع؟",["رسّامونَ","رسّامينَ","رسّاماتٌ"],0,"جمع المذكر السالم يُرفع بالواو: رسّامونَ."),
+fl("___ المحققانِ المتحفَ ليلًا.",["دخلَ","دخلا","دخلوا"],0,"الفعل تقدّم على الفاعل المثنى فبقي مفردًا."),
+mc("ما نوع الهمزة في الفعل «أُغلِقَ»؟",["همزة قطع","همزة وصل"],0,"«أُغلِقَ» من الرباعي (أغلقَ)، فهمزته همزة قطع."),
+fl("سلمى ___ خالدٍ طالبةٌ متفوقةٌ.",["بنةُ","ابنةُ"],0,"تُحذف الألف لأنها بين علمين، وخالد أبو سلمى."),
+fl("اجتمعَ ___ في ساحةِ المدرسةِ.",["الطلابُ","الطلابَ","الطلابِ"],0,"«الطلابُ» فاعل مرفوع بالضمة لأنه جمع تكسير."),
+mc("ما إعراب «أسماءُ» في جملة «أُعلِنَتْ أسماءُ الفائزينَ»؟",["نائب فاعل مرفوع وعلامة رفعه الضمة","فاعل مرفوع وعلامة رفعه الضمة","مفعول به منصوب وعلامة نصبه الفتحة"],0,"الفعل «أُعلِنَتْ» مبني للمجهول، و«أسماءُ» نائب فاعل مرفوع."),
+sp(SP,"إنطلقَ المتسابقونَ نحوَ خطِّ النهايةِ.","إنطلقَ","انطلقَ","«انطلق» ماضٍ خماسي فهمزته همزة وصل: انطلقَ."),
+sp(SP,"استقبلَ المتحفُ الزائرونَ بالترحيبِ.","الزائرونَ","الزائرينَ","«الزائرين» مفعول به منصوب بالياء لأنه جمع مذكر سالم."),
+cl("رسالة الخطّاط مكتوبة بكلمات مختلطة الهمزات. ضع كل كلمة في صندوقها:",["همزة وصل","همزة قطع"],[["امرأة",0],["اثنان",0],["ابتسامة",0],["أخبار",1],["إسراع",1],["أنتم",1]],"امرأة واثنان من الأسماء ذات همزة الوصل، وابتسامة مصدر خماسي. أما أخبار فاسم، وإسراع مصدر رباعي، وأنتم ضمير: همزاتها همزات قطع."),
+fl("المهندساتُ ___ الجسرَ الجديدَ.",["صمّمْنَ","صمّمتْ","صمّموا"],0,"الفعل جاء بعد جمع المؤنث فاتصلت به نون النسوة."),
+fl("زيدُ ___ حارثةَ صحابيٌّ جليلٌ.",["بنُ","ابنُ"],0,"تُحذف الألف لأنها بين علمين، وحارثة أبو زيد."),
+fl("___ المجتهدونَ في الحفلِ الختاميِّ.",["أُكرِمَ","اُكرِمَ","إكرِمَ"],0,"«أُكرِمَ» من الرباعي فهمزته همزة قطع، والفعل قبل الفاعل الجمع يبقى مفردًا."),
+mc("ابنِ الفعل للمجهول: «استقبلَ المديرُ الضيفَ».",["استُقبِلَ الضيفُ.","إستُقبِلَ الضيفُ.","استُقبِلَ الضيفَ."],0,"«استقبلَ» سداسي فهمزته همزة وصل، ويرتفع المفعول به نائبًا عن الفاعل."),
+sp(SP,"رافقَ أحمدُ ابنُ خالدٍ أباه إلى السوقِ.","ابنُ","بنُ","تُحذف الألف لأنها بين علمين، وخالد أبو أحمد: أحمدُ بنُ خالدٍ."),
+mc("أيّ الجمل الآتية خالية من الأخطاء؟",["أُرسِلَتِ الرسائلُ إلى المسافرينَ.","ارسِلَتِ الرسائلَ إلى المسافرونَ.","أُرسِلَتِ الرسائلُ إلى المسافرونَ."],0,"«أُرسِلَتْ» من الرباعي بهمزة قطع، و«الرسائلُ» نائب فاعل مرفوع، و«المسافرينَ» مجرور بالياء."),
+sp(SP,"إجتمعَ الحرّاسُ في غرفةِ المراقبةِ.","إجتمعَ","اجتمعَ","«اجتمع» ماضٍ خماسي فهمزته همزة وصل: اجتمعَ."),
+mc("حوّل إلى جمع المؤنث السالم: «الطالبةُ اجتهدتْ في دراستِها».",["الطالباتُ اجتهدْنَ في دراستِهنّ.","الطالباتِ إجتهدْنَ في دراستِهنّ.","الطالباتُ اجتهدتْ في دراستِهنّ."],0,"المبتدأ مرفوع بالضمة، والفعل بعده تتصل به نون النسوة، وهمزة «اجتهد» همزة وصل."),
+cu(["الدليل الأول: الكلمة السرية جمع تكسير.","الدليل الثاني: مفردها «رفّ».","الدليل الثالث: جاءت فاعلًا."],"أيّ جملة تكشف مكان المخطوطة؟",["تمتلئُ الرفوفُ القديمةُ بالكتبِ النادرةِ.","رتّبتُ الرفوفَ القديمةَ في المكتبةِ.","يمتلئُ الرفّانِ القديمانِ بالكتبِ النادرةِ."],0,"«الرفوفُ» جمع تكسير مفرده رفّ، وهو فاعل مرفوع بالضمة."),
+sp("الرسالة الأخيرة من الخطّاط سالم فيها كلمة مزوّرة. اضغط عليها:","احفظوا المخطوطةَ يا أبنائي، فهي كنزُ الأجدادُ.","الأجدادُ","الأجدادِ","«الأجداد» مضاف إليه مجرور، وعلامة جره الكسرة: كنزُ الأجدادِ.")
+]
+];
+
+/* ===================== أدوات عامة ===================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const strip=w=>w.replace(/[.،؛:!؟«»"()]/g,"");
+const key=n=>"s"+Array.from(n).map(c=>c.codePointAt(0).toString(36)).join("");
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const d=document.createElement("div");d.textContent=t;$("toast").appendChild(d);setTimeout(()=>d.remove(),3200)}
+
+/* ===================== رسم الشخصيات ===================== */
+let uid=0;
+function person(o){
+  const id="p"+(uid++),sk=o.skin||"#c98c60",sd=o.shade||"#a46a42";
+  let s=`<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(o.label||"")}"><defs><radialGradient id="${id}f" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="${sk}"/><stop offset="1" stop-color="${sd}"/></radialGradient><linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcd6c8"/></linearGradient></defs>`;
+  // الجسم
+  s+=`<path d="M22 240 Q24 178 100 164 Q176 178 178 240Z" fill="${o.body||"#f4f1ea"}"/>`;
+  if(o.coat)s+=`<path d="M22 240 Q24 178 100 164 Q176 178 178 240Z" fill="#b08a55"/><path d="M84 168 L100 206 L116 168 L112 166 L100 178 L88 166Z" fill="#f4f1ea"/><path d="M96 180 L104 180 L106 214 L100 226 L94 214Z" fill="#7a1f1f"/><path d="M96 180 L104 180 L102 188 L98 188Z" fill="#5c1414"/><path d="M84 168 Q60 176 52 200 L74 212 L96 204Z" fill="#c9a26a"/><path d="M116 168 Q140 176 148 200 L126 212 L104 204Z" fill="#c9a26a"/><path d="M84 168 L100 240 M116 168 L100 240" stroke="#8a6a3e" stroke-width="2" fill="none"/><circle cx="84" cy="222" r="3.5" fill="#5a4024"/><circle cx="116" cy="222" r="3.5" fill="#5a4024"/><path d="M40 226 L72 226 M128 226 L160 226" stroke="#8a6a3e" stroke-width="5"/>`;
+  if(o.vest)s+=`<path d="M40 240 Q44 186 84 172 L100 240Z" fill="${o.vest}"/><path d="M160 240 Q156 186 116 172 L100 240Z" fill="${o.vest}"/>`;
+  if(o.cloak)s+=`<path d="M22 240 Q26 180 76 166 L96 240Z" fill="${o.cloak}"/><path d="M178 240 Q174 180 124 166 L104 240Z" fill="${o.cloak}"/><path d="M76 166 L96 240 M124 166 L104 240" stroke="#e2b956" stroke-width="4"/>`;
+  if(o.badge)s+=`<rect x="122" y="196" width="26" height="18" rx="3" fill="#e2b956"/><rect x="126" y="201" width="18" height="3" fill="#7a5a10"/>`;
+  s+=`<path d="M88 150 L112 150 L114 172 Q100 180 86 172Z" fill="${sd}"/>`;
+  // خلفية الغترة
+  if(o.head==="ghutra"||o.head==="old")s+=`<path d="M60 98 Q60 56 100 54 Q140 56 140 98 L150 182 Q132 178 128 152 L132 110 Q100 94 68 110 L72 152 Q68 178 50 182Z" fill="url(#${id}c)" stroke="#cfc8b6"/>`;
+  // الوجه
+  s+=`<ellipse cx="66" cy="112" rx="7" ry="11" fill="${sd}"/><ellipse cx="134" cy="112" rx="7" ry="11" fill="${sd}"/>`;
+  s+=`<ellipse cx="100" cy="112" rx="33" ry="41" fill="url(#${id}f)"/>`;
+  if(o.head==="fedora")s+=`<path d="M67 112 Q64 86 72 80 L76 110Z M133 112 Q136 86 128 80 L124 110Z" fill="#2a1d14"/>`;
+  if(o.head==="band"||o.head==="glassesHair")s+=`<path d="M67 104 Q64 64 100 62 Q136 64 133 104 Q124 82 100 80 Q76 82 67 104Z" fill="#231a14"/>`;
+  // العينان والحاجبان
+  const brow=o.old?"#e8e2d6":"#2a1d14";
+  s+=`<path d="M78 96 Q88 90 96 96" stroke="${brow}" stroke-width="${o.kid?3:4.5}" fill="none" stroke-linecap="round"/><path d="M104 96 Q112 90 122 96" stroke="${brow}" stroke-width="${o.kid?3:4.5}" fill="none" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="87" cy="106" rx="${o.kid?7:6}" ry="${o.kid?6:4.6}" fill="#fff"/><ellipse cx="113" cy="106" rx="${o.kid?7:6}" ry="${o.kid?6:4.6}" fill="#fff"/><circle cx="88" cy="106.5" r="${o.kid?3.8:3.2}" fill="#3a2514"/><circle cx="114" cy="106.5" r="${o.kid?3.8:3.2}" fill="#3a2514"/><circle cx="89.3" cy="105" r="1.2" fill="#fff"/><circle cx="115.3" cy="105" r="1.2" fill="#fff"/>`;
+  if(o.old)s+=`<path d="M78 113 Q86 116 94 113 M106 113 Q114 116 122 113 M84 84 Q100 80 116 84" stroke="${sd}" stroke-width="1.5" fill="none"/>`;
+  s+=`<path d="M100 108 Q96 122 93 126 Q100 130 106 126" stroke="${sd}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  if(o.glasses)s+=`<circle cx="87" cy="106" r="11" fill="rgba(200,230,255,.18)" stroke="#2b2b2b" stroke-width="2.5"/><circle cx="113" cy="106" r="11" fill="rgba(200,230,255,.18)" stroke="#2b2b2b" stroke-width="2.5"/><path d="M98 106 L102 106" stroke="#2b2b2b" stroke-width="2.5"/>`;
+  // اللحية والشارب
+  if(o.beard){const bc=o.beard;s+=`<path d="M70 118 Q72 150 100 160 Q128 150 130 118 Q126 140 112 142 Q100 136 88 142 Q74 140 70 118Z" fill="${bc}"/><path d="M84 131 Q100 124 116 131 Q110 136 100 134 Q90 136 84 131Z" fill="${bc}"/>`;if(o.longBeard)s+=`<path d="M76 140 Q82 186 100 196 Q118 186 124 140 Q110 150 100 148 Q90 150 76 140Z" fill="${bc}"/>`}
+  else if(o.mustache)s+=`<path d="M84 131 Q100 125 116 131 Q108 135 100 133 Q92 135 84 131Z" fill="${o.mustache}"/>`;
+  s+=o.kid?`<path d="M90 138 Q100 146 110 138" stroke="#7a3b25" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<path d="M92 140 Q100 143 108 140" stroke="#6b2f1c" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  // غطاء الرأس
+  if(o.head==="ghutra")s+=`<path d="M64 100 Q62 60 100 58 Q138 60 136 100 Q120 84 100 84 Q80 84 64 100Z" fill="url(#${id}c)" stroke="#cfc8b6"/><ellipse cx="100" cy="72" rx="38" ry="9" fill="none" stroke="#151515" stroke-width="5"/><ellipse cx="100" cy="80" rx="37" ry="8" fill="none" stroke="#151515" stroke-width="5" opacity=".9"/>`;
+  if(o.head==="old")s+=`<path d="M64 100 Q62 60 100 58 Q138 60 136 100 Q120 84 100 84 Q80 84 64 100Z" fill="url(#${id}c)" stroke="#cfc8b6"/><path d="M62 84 Q100 62 138 84 M64 76 Q100 56 136 76" stroke="#b8ae96" stroke-width="3" fill="none"/>`;
+  if(o.head==="cap")s+=`<defs><pattern id="${id}p" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#8a5a2b"/><path d="M0 5H10M5 0V10" stroke="#6e4520" stroke-width="2"/></pattern></defs><path d="M64 96 Q62 56 100 54 Q138 56 136 96 Q100 84 64 96Z" fill="url(#${id}p)"/><path d="M60 96 Q100 108 140 96 Q100 88 60 96Z" fill="#6e4520"/><path d="M100 54 L100 46" stroke="#6e4520" stroke-width="4"/>`;
+  if(o.head==="fedora")s+=`<path d="M70 86 Q68 50 84 44 Q100 52 116 44 Q132 50 130 86Z" fill="#3b3227"/><path d="M84 44 Q100 54 116 44 Q108 58 100 58 Q92 58 84 44Z" fill="#2a231b"/><rect x="69" y="74" width="62" height="11" fill="#1a1510"/><path d="M42 90 Q100 70 158 90 Q150 98 100 92 Q50 98 42 90Z" fill="#3b3227"/><path d="M48 90 Q100 76 152 90" stroke="#4d4234" stroke-width="2" fill="none"/>`;
+  if(o.head==="band")s+=`<path d="M66 92 Q64 60 100 58 Q136 60 134 92Z" fill="#f0b429"/><path d="M60 92 Q100 100 140 92 Q100 88 60 92Z" fill="#d49a1c"/>`;
+  // الأدوات
+  if(o.prop==="lens")s+=`<g transform="rotate(-25 150 200)"><rect x="146" y="206" width="9" height="38" rx="4" fill="#6b4222"/><circle cx="150" cy="190" r="22" fill="rgba(200,235,255,.35)" stroke="#c9a33a" stroke-width="6"/><path d="M140 182 Q146 176 154 178" stroke="#fff" stroke-width="3" fill="none"/></g>`;
+  if(o.prop==="beads")s+=Array.from({length:11},(_,i)=>`<circle cx="${62+i*4}" cy="${206+Math.sin(i/1.6)*10}" r="3.4" fill="#8e2b1f"/>`).join("");
+  if(o.prop==="rope")s+=`<g transform="rotate(-30 150 210)"><rect x="146" y="196" width="9" height="40" rx="3" fill="#9aa3ad"/><path d="M140 200 Q140 184 150 184 Q160 184 160 200 L154 200 L154 192 L146 192 L146 200Z" fill="#9aa3ad"/></g><rect x="66" y="84" width="68" height="8" rx="4" fill="#f0b429"/>`;
+  if(o.prop==="pearl")s+=`<rect x="74" y="200" width="52" height="30" rx="3" fill="#f1e2bd" stroke="#b8975a" stroke-width="2"/><rect x="68" y="196" width="8" height="38" rx="4" fill="#8a5a2b"/><rect x="124" y="196" width="8" height="38" rx="4" fill="#8a5a2b"/><path d="M82 208 H118 M82 215 H114 M82 222 H110" stroke="#7a5a2b" stroke-width="2"/>`;
+  return s+`</svg>`;
+}
+const CH={
+  insp:()=>person({label:"المفتش بو راشد",head:"fedora",mustache:"#2d241e",coat:1,skin:"#c48a5c",prop:"lens"}),
+  kid:()=>person({label:"المحقق الصغير",head:"cap",kid:1,skin:"#d29a6c",shade:"#b07a4e",body:"#f6f3ea",vest:"#1d3557",prop:"lens"}),
+  salem:()=>person({label:"الخطّاط سالم",head:"old",old:1,beard:"#efeae0",longBeard:1,skin:"#b27a4f",shade:"#8c5a36",vest:"#2f4a3a",prop:"pearl"}),
+  merchant:()=>person({label:"التاجر",head:"ghutra",mustache:"#2a1d14",cloak:"#1d1d1d",skin:"#c78f62",prop:"beads"}),
+  diver:()=>person({label:"عامل الصيانة",head:"band",mustache:"#2a1d14",skin:"#9c6a40",shade:"#7a4e2c",body:"#3b6ea5",prop:"rope"}),
+  curator:()=>person({label:"أمين المتحف",head:"glassesHair",glasses:1,mustache:"#3a2a1d",skin:"#d1a27a",shade:"#ad7f58",body:"#e8edf5",vest:"#2c3e50",badge:1})
+};
+function badgeSvg(c,i){return `<svg viewBox="0 0 60 60"><path d="M18 2 L30 16 L42 2 L46 6 L34 22 L26 22 L14 6Z" fill="${c}" opacity=".8"/><circle cx="30" cy="38" r="19" fill="${c}" stroke="#fff6d8" stroke-width="3"/><circle cx="30" cy="38" r="13" fill="none" stroke="#fff6d8" stroke-width="1.5" stroke-dasharray="3 2"/><text x="30" y="45" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">${AR(i+1)}</text></svg>`}
+
+/* ===================== الحالة والتخزين ===================== */
+const DEF_SET={bright:100,music:50,sfx:70,musicOn:true,sfxOn:true,day:false,muted:false};
+let SET=Object.assign({},DEF_SET,LS.get("mlq_set",{}));
+let ROSTER=LS.get("mlq_roster",null)||{names:DEFAULT_NAMES.slice(),pin:"1234",upd:0};
+let PL=LS.get("mlq_players",{});
+let curKey=null;
+const newP=n=>({name:n,stage:0,q:0,pts:0,tools:{lens:1,file:1,elim:1},streak:0,correct:0,done:false,upd:Date.now()});
+const P=()=>curKey?PL[curKey]:null;
+const sortNames=a=>a.slice().sort((x,y)=>x.localeCompare(y,"ar"));
+const remote={db:null,fb:null};
+function saveLocal(){LS.set("mlq_players",PL);LS.set("mlq_roster",ROSTER)}
+function saveP(p){p.upd=Date.now();saveLocal();const k=key(p.name);
+  if(remote.db)remote.db.collection("players").doc(k).set(JSON.parse(JSON.stringify(p))).catch(()=>{});
+  if(remote.fb)fbReq("PUT","players/"+k,p);}
+function delRemote(n){const k=key(n);if(remote.db)remote.db.collection("players").doc(k).delete().catch(()=>{});if(remote.fb)fbReq("DELETE","players/"+k)}
+function saveRoster(){ROSTER.upd=Date.now();saveLocal();
+  if(remote.db)remote.db.doc("config/roster").set({names:ROSTER.names,pin:ROSTER.pin,upd:ROSTER.upd}).catch(()=>{});
+  if(remote.fb)fbReq("PUT","roster",ROSTER);}
+function mergePlayer(d){if(!d||!d.name)return;const k=key(d.name),old=PL[k];
+  if(old&&old.upd>=d.upd)return;
+  if(old&&k!==curKey&&d.stage>old.stage)toast(`🔔 المحقق ${d.name} وصل إلى المرحلة ${AR(Math.min(d.stage+1,10))}!`);
+  if(k===curKey&&old&&old.upd>d.upd)return;
+  PL[k]=Object.assign(newP(d.name),d);}
+function mergeRoster(r){if(r&&r.names&&(r.upd||0)>(ROSTER.upd||0)){ROSTER={names:r.names.slice(),pin:r.pin||"1234",upd:r.upd};fillNames()}}
+function afterRemote(){saveLocal();if(cur==="s-lead")renderLead();if(cur==="s-board")renderBoard()}
+async function initRemote(){
+  // قاعدة بيانات صفحة Claude
+  try{if(window.claude&&claude.use){claude.use("db").then(db=>{if(!db)return;remote.db=db;setSync(true);
+    db.collection("players").onSnapshot(s=>{s.docs.forEach(d=>mergePlayer(d.data()));afterRemote()},()=>{});
+    db.doc("config/roster").onSnapshot(s=>{if(s.exists)mergeRoster(s.data())},()=>{});
+  }).catch(()=>{})}}catch(e){}
+  // Firebase (REST + بث مباشر)
+  if(FB_URL&&!/claudeusercontent|claude\.ai/.test(location.hostname)){try{
+    const r=await fetch(`${FB_URL}/${FB_ROOT}/roster.json`);if(!r.ok)throw 0;const ro=await r.json();
+    remote.fb=true;setSync(true);
+    if(ro&&ro.names)mergeRoster(ro);else fbReq("PUT","roster",ROSTER);
+    fbListen("players",d=>{Object.values(d||{}).forEach(mergePlayer);afterRemote()});
+    fbListen("roster",d=>{if(d)mergeRoster(d)});
+    // رفع تقدّم هذا الجهاز إن كان أحدث
+    const rp=await (await fetch(`${FB_URL}/${FB_ROOT}/players.json`)).json()||{};
+    Object.entries(PL).forEach(([k,p])=>{if(!rp[k]||(rp[k].upd||0)<(p.upd||0))fbReq("PUT","players/"+k,p)});
+  }catch(e){setSync(false)}}
+}
+function setSync(on){$("syncDot").className="sdot"+(on?" on":"");$("syncDot").title=on?"متصل: تقدّم الزملاء يظهر مباشرة":"غير متصل: الحفظ على هذا الجهاز";
+  $("syncNote").textContent=on?"🔗 متصل: النتائج متزامنة بين كل أجهزة الصف.":"💾 غير متصل الآن: النتائج محفوظة على هذا الجهاز وتُرفع عند عودة الاتصال."}
+async function fbReq(m,path,body){try{const r=await fetch(`${FB_URL}/${FB_ROOT}/${path}.json`,{method:m,body:body===undefined?undefined:JSON.stringify(body),keepalive:m!=="GET"});if(!r.ok)throw 0;setSync(true);return await r.json()}catch(e){setSync(false);return null}}
+function setAt(o,path,val,merge){const parts=path.split("/").filter(Boolean);
+  if(merge){for(const k in val)o=setAt(o,path.replace(/\/+$/,"")+"/"+k,val[k],false);return o}
+  if(!parts.length)return val;o=o&&typeof o==="object"?o:{};let x=o;
+  for(let i=0;i<parts.length-1;i++){if(!x[parts[i]]||typeof x[parts[i]]!=="object")x[parts[i]]={};x=x[parts[i]]}
+  const l=parts[parts.length-1];if(val===null)delete x[l];else x[l]=val;return o}
+function fbListen(path,cb){let data=null;try{const es=new EventSource(`${FB_URL}/${FB_ROOT}/${path}.json`);
+  const ap=(e,m)=>{try{const v=JSON.parse(e.data);if(!v)return;data=setAt(data,v.path,v.data,m);cb(data)}catch(x){}};
+  es.addEventListener("put",e=>ap(e,false));es.addEventListener("patch",e=>ap(e,true));es.onerror=()=>setSync(false);es.onopen=()=>setSync(true)}catch(e){}}
+
+/* ===================== الصوت (Web Audio) ===================== */
+const AU={ctx:null,m:null,mus:null,fx:null,timer:null,step:0,
+  init(){if(this.ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();this.m=this.ctx.createGain();this.m.connect(this.ctx.destination);
+    this.mus=this.ctx.createGain();this.fx=this.ctx.createGain();
+    const d=this.ctx.createDelay();d.delayTime.value=.33;const fb=this.ctx.createGain();fb.gain.value=.28;const lp=this.ctx.createBiquadFilter();lp.frequency.value=1800;
+    this.mus.connect(this.m);this.mus.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(this.m);this.fx.connect(this.m);this.apply()}catch(e){}},
+  apply(){if(!this.ctx)return;this.m.gain.value=SET.muted?0:1;this.mus.gain.value=SET.musicOn?SET.music/100*.32:0;this.fx.gain.value=SET.sfxOn?SET.sfx/100*.6:0},
+  tone(f,t,d,type,v,dest){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest||this.fx);o.start(t);o.stop(t+d+.05);return o},
+  noise(t,d,v,hp,dest){const c=this.ctx,b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type="highpass";f.frequency.value=hp;const g=c.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(dest||this.fx);s.start(t)},
+  drum(t,dest){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(48,t+.25);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(dest);o.start(t);o.stop(t+.35)},
+  startMusic(){if(!this.ctx||this.timer)return;
+    const H=[293.66,311.13,369.99,392,440,466.16,523.25,587.33];
+    const mel=[0,-1,2,-1,3,2,4,-1,3,-1,2,1,0,-1,-1,-1, 4,-1,5,4,3,-1,2,-1,3,4,3,2,1,-1,0,-1, 0,-1,2,3,4,-1,6,5,4,-1,3,-1,2,-1,-1,-1, 7,-1,6,5,4,-1,3,2,1,-1,2,1,0,-1,-1,-1];
+    const dr=[1,0,0,1,0,0,1,0,1,0,0,1,0,0,0,0],tk=[0,0,1,0,0,1,0,0,0,1,0,0,1,0,1,0];
+    const sp=.17;let next=this.ctx.currentTime+.1;
+    this.timer=setInterval(()=>{while(next<this.ctx.currentTime+.4){const i=this.step%64,b=i%16;
+      if(mel[i]>=0)this.tone(H[mel[i]],next,.5,"triangle",.22,this.mus);
+      if(b===0)this.tone(73.42,next,2.6,"sine",.35,this.mus),this.tone(110,next,2.6,"sine",.12,this.mus);
+      if(dr[b])this.drum(next,this.mus);
+      if(tk[b])this.noise(next,.06,.25,2500,this.mus);
+      this.step++;next+=sp}},90)},
+  stopMusic(){clearInterval(this.timer);this.timer=null},
+  sfx(k){if(!this.ctx)return;const t=this.ctx.currentTime;
+    if(k==="ok"){this.tone(659,t,.18,"sine",.5);this.tone(880,t+.12,.3,"sine",.5)}
+    if(k==="no"){this.tone(196,t,.25,"sawtooth",.25);this.tone(147,t+.15,.3,"sawtooth",.25)}
+    if(k==="click")this.tone(1200,t,.05,"square",.12);
+    if(k==="stamp"){this.noise(t,.18,.9,200);this.drum(t,this.fx)}
+    if(k==="clue")[1046,1318,1568,2093].forEach((f,i)=>this.tone(f,t+i*.07,.35,"sine",.25));
+    if(k==="win")[293.66,369.99,440,587.33,739.99,880].forEach((f,i)=>this.tone(f,t+i*.11,.5,"triangle",.4));
+    if(k==="tool")this.tone(520,t,.12,"sine",.35),this.tone(780,t+.08,.2,"sine",.3)}
+};
+function ensureAudio(){AU.init();if(AU.ctx&&AU.ctx.state==="suspended")AU.ctx.resume();if(SET.musicOn&&!SET.muted)AU.startMusic()}
+
+/* ===================== التنقل ===================== */
+let cur="s-home";const hist=[];
+function go(id,push=true){if(push&&cur!==id)hist.push(cur);document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));cur=id;window.scrollTo(0,0);
+  ({"s-card":renderCard,"s-board":renderBoard,"s-lead":renderLead,"s-play":renderQ,"s-final":renderFinal})[id]?.();updTop()}
+function back(){const t=hist.pop();if(t)go(t,false)}
+
+/* ===================== الشريط العلوي ===================== */
+function updTop(){const p=P();const pins=$("pins");
+  pins.innerHTML=STAGES.map((s,i)=>{const c=!p?"":p.done||i<p.stage?"d":i===p.stage?"c":"";return `<span class="pin ${c}" title="${esc(s.n)}">${AR(i+1)}</span>`}).join("");
+  if(!p){$("plab").textContent="اختر اسمك وابدأ التحقيق";$("pfill").style.width="0";return}
+  const doneQ=p.done?200:p.stage*20+p.q;$("pfill").style.width=(doneQ/200*96)+"%";
+  $("plab").textContent=p.done?`🔍 ${p.name} • القضية محلولة!`:`🔍 ${p.name} • المرحلة ${AR(p.stage+1)} – السؤال ${AR(Math.min(p.q+1,20))} من ${AR(20)} • ${STAGES[p.stage].n}`;
+  $("bMute").textContent=SET.muted?"🔇":"🔊"}
+
+/* ===================== الواجهة الرئيسية ===================== */
+function fillNames(){const s=$("selName"),v=s.value;s.innerHTML=`<option value="">— اختر اسمك —</option>`+sortNames(ROSTER.names).map(n=>`<option>${esc(n)}</option>`).join("");if(ROSTER.names.includes(v))s.value=v}
+$("bStart").onclick=()=>{const n=$("selName").value;if(!n){toast("اختر اسمك أولًا يا محقق 🔍");$("selName").focus();return}
+  ensureAudio();AU.sfx("stamp");curKey=key(n);if(!PL[curKey]){PL[curKey]=newP(n);saveP(PL[curKey])}go("s-card")};
+
+/* ===================== بطاقة المحقق ===================== */
+const rankOf=p=>{const done=p.done?10:p.stage;let r=null;RANKS.forEach(k=>{if(done>=k.at)r=k});return r};
+function renderCard(){const p=P();if(!p)return go("s-home",false);
+  $("cardPhoto").innerHTML=CH.kid();$("cardName").textContent=p.name;const r=rankOf(p);
+  $("cardRank").textContent=r?"الرتبة: "+r.t:"الرتبة: متدرّب في فريق التحقيق";
+  $("cardPts").textContent=AR(p.pts);$("cardStages").textContent=AR(p.done?10:p.stage)+" / "+AR(10);$("cardCorrect").textContent=AR(p.correct);
+  const done=p.done?10:p.stage;$("cardBadges").innerHTML=RANKS.map((k,i)=>`<div class="badge ${done>=k.at?"on":""}">${badgeSvg(k.c,i)}<div>${esc(k.t)}</div></div>`).join("");
+  $("cardTools").innerHTML=`<span class="tl">🔍 عدسة القاعدة × ${AR(p.tools.lens)}</span><span class="tl">📁 ملف القضية × ${AR(p.tools.file)}</span><span class="tl">❌ إبعاد المشتبه به × ${AR(p.tools.elim)}</span>`;
+  $("bToBoard").textContent=p.done?"شاهد كشف الحقيقة ←":"إلى لوحة القضية ←"}
+$("bToBoard").onclick=()=>{const p=P();go(p&&p.done?"s-final":"s-board")};
+
+/* ===================== لوحة القضية ===================== */
+function renderBoard(){const p=P();if(!p)return go("s-home",false);
+  const st=p.done?10:p.stage;
+  $("notes").innerHTML=`<svg aria-hidden="true"><polyline id="thr" fill="none" stroke="#c0392b" stroke-width="3" stroke-dasharray="2 0"/></svg>`+STAGES.map((s,i)=>{const c=i<st?"done":i===st?"cur":"lock";
+    return `<button class="note ${c==="lock"?"lock":""} ${c==="cur"?"cur":""}" data-i="${i}"><span class="n">${AR(i+1)}</span><span class="t">${esc(s.n)}</span><span class="l">${esc(s.l)}</span>${c==="done"?'<span class="ok">تم الحل</span>':c==="lock"?'<span class="l">🔒 مغلق</span>':'<span class="l" style="color:#7a2418;font-weight:900">▶ ابدأ</span>'}</button>`}).join("");
+  requestAnimationFrame(drawThread);
+  $("notes").querySelectorAll(".note").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;AU.sfx("click");
+    if(i<st)openModal(`<h3>الدليل ${AR(i+1)} – ${esc(STAGES[i].n)}</h3><p style="font-size:20px">🧩 ${esc(STAGES[i].clue)}</p><p>حرف كلمة السر: <b style="font-size:28px;color:#7a2418">${PASS[i]}</b></p>`);
+    else if(i===st)stageIntro();
+    else toast("🔒 حلّ المرحلة السابقة أولًا لتفتح هذا الدليل")});
+  const elim=SUS.map((s,i)=>st>[2,5,8][i]);
+  $("sus").innerHTML=SUS.map((s,i)=>`<div class="su ${elim[i]?"x":""}"><div class="ph">${CH[s.k]()}</div>${esc(s.n)}</div>`).join("");
+  $("pw").innerHTML=PASS.map((c,i)=>(i===3?'<span class="gap"></span>':"")+`<span>${i<st?c:"؟"}</span>`).join("");
+  $("clues").innerHTML=STAGES.slice(0,st).map(s=>`<li>${esc(s.clue)}</li>`).join("")||"<li style='list-style:none;opacity:.7'>لم تجمع أدلة بعد.</li>"}
+function drawThread(){const box=$("notes"),pl=$("thr");if(!pl)return;const r=box.getBoundingClientRect();
+  pl.setAttribute("points",[...box.querySelectorAll(".note")].map(n=>{const b=n.getBoundingClientRect();return `${b.left-r.left+b.width/2},${b.top-r.top+4}`}).join(" "))}
+addEventListener("resize",()=>{if(cur==="s-board")drawThread()});
+function stageIntro(){const p=P(),s=STAGES[p.stage];
+  openModal(`<div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap"><div style="width:130px;flex:none">${CH.insp()}</div><div style="flex:1;min-width:200px"><div class="chip" style="display:inline-block">المرحلة ${AR(p.stage+1)} من ${AR(10)}</div><h3 style="margin-top:8px">${esc(s.n)}</h3><div style="font-weight:800;color:#555">الدرس: ${esc(s.l)}</div><p style="font-size:19px;background:#fffaf0;border-radius:14px;padding:10px 14px">«${esc(s.intro)}»<br><span style="font-size:15px;opacity:.8">— المفتش بو راشد</span></p></div></div><div class="row" style="justify-content:flex-end"><button class="btn big" id="bGoQ">ابدأ التحقيق 🔍</button></div>`);
+  $("bGoQ").onclick=()=>{closeModal();go("s-play")}}
+
+/* ===================== الأسئلة ===================== */
+let QS=null;
+const LV=i=>i<5?[1,"سهل"]:i<13?[2,"متوسط"]:i<18?[3,"صعب"]:[4,"لغز المرحلة"];
+function renderQ(){const p=P();if(!p)return go("s-home",false);if(p.done)return go("s-final",false);
+  const st=p.stage,qi=p.q,it=Q[st][qi],lv=LV(qi);
+  QS={it,att:0,tool:false,over:false,order:null,placed:{},sel:null,clueN:0};
+  $("qmeta").innerHTML=`<span class="chip">المرحلة ${AR(st+1)}: ${esc(STAGES[st].l)}</span><span class="chip lv${lv[0]}">${lv[1]}</span><span class="chip" style="background:#7a2418">السؤال ${AR(qi+1)} / ${AR(20)}</span>`;
+  $("fb").className="fb";$("fb").innerHTML="";$("bNext").style.display="none";
+  const b=$("qbody");
+  if(it.t==="mc"||it.t==="fill"||it.t==="clue"){QS.order=it.tf?[0,1]:shuffle(it.o.map((_,i)=>i))}
+  if(it.t==="mc")b.innerHTML=`<div class="qtext">${esc(it.q)}</div><div class="opts">${optBtns()}</div>`;
+  if(it.t==="fill")b.innerHTML=`<div class="qtext">اختر الكلمة المناسبة لإكمال الجملة:</div><div class="sent">${esc(it.q).replace("___",'<span class="blank" id="blank">؟</span>')}</div><div class="opts">${optBtns()}</div>`;
+  if(it.t==="spot")b.innerHTML=`<div class="qtext">${esc(it.q)}</div><div class="sent">${it.s.split(" ").map((w,i)=>`<button class="word" data-i="${i}">${esc(w)}</button>`).join(" ")}</div>`;
+  if(it.t==="clue")b.innerHTML=`<div class="qtext">🕵️ لغز المرحلة: اكشف الأدلة واحدًا تلو الآخر.</div><div id="clist"></div><button class="btn ghost" id="bClue" style="color:var(--ink);border-color:#7a2418">اكشف الدليل التالي 🔎</button><div id="cq" style="display:none"><div class="qtext">${esc(it.q)}</div><div class="opts">${optBtns()}</div></div>`;
+  if(it.t==="cls"){QS.pool=shuffle(it.items.map((_,i)=>i));b.innerHTML=`<div class="qtext">${esc(it.q)}</div><div class="muted" style="color:var(--ink);margin-bottom:8px">اضغط على البطاقة ثم على الصندوق المناسب (أو اسحبها إليه).</div><div class="pool" id="pool"></div><div class="bins">${it.bins.map((n,i)=>`<div class="bin" data-b="${i}"><h4>${esc(n)}</h4><div class="bi"></div></div>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn" id="bCheck">تحقّق ✔</button></div>`;drawCls()}
+  bindQ();updSide();updTop()}
+function optBtns(){const it=QS.it;return QS.order.map(i=>`<button class="op" data-o="${i}">${esc(it.o[i])}</button>`).join("")}
+function bindQ(){const it=QS.it,b=$("qbody");
+  b.querySelectorAll(".op").forEach(x=>x.onclick=()=>{if(QS.over||x.classList.contains("no"))return;const o=+x.dataset.o;
+    if(it.t==="fill")$("blank").textContent=it.o[o];judge(o===it.a,x)});
+  b.querySelectorAll(".word").forEach(x=>x.onclick=()=>{if(QS.over||x.classList.contains("no"))return;judge(strip(x.textContent)===strip(it.a),x)});
+  if(it.t==="clue"){const nx=()=>{const l=$("clist");if(QS.clueN<it.c.length){l.insertAdjacentHTML("beforeend",`<div class="cl">🧩 ${esc(it.c[QS.clueN])}</div>`);QS.clueN++;AU.sfx("clue")}
+      if(QS.clueN>=it.c.length){$("bClue").style.display="none";$("cq").style.display="block"}};$("bClue").onclick=nx;nx()}
+  if(it.t==="cls"){$("bCheck").onclick=checkCls;b.querySelectorAll(".bin").forEach(bn=>{bn.onclick=e=>{if(QS.over||QS.sel==null)return;QS.placed[QS.sel]=+bn.dataset.b;QS.sel=null;AU.sfx("click");drawCls()};
+      bn.ondragover=e=>{e.preventDefault();bn.classList.add("hot")};bn.ondragleave=()=>bn.classList.remove("hot");
+      bn.ondrop=e=>{e.preventDefault();bn.classList.remove("hot");const i=+e.dataTransfer.getData("text");if(!isNaN(i)&&!QS.over){QS.placed[i]=+bn.dataset.b;QS.sel=null;drawCls()}}})}}
+function drawCls(){const it=QS.it,pool=$("pool");const mk=(i,cls)=>`<button class="it ${QS.sel===i?"sel":""} ${cls||""}" draggable="true" data-i="${i}">${esc(it.items[i][0])}</button>`;
+  pool.innerHTML=QS.pool.filter(i=>QS.placed[i]==null).map(i=>mk(i)).join("")||'<span style="opacity:.6;color:var(--ink)">وُضعت كل البطاقات ✔</span>';
+  document.querySelectorAll(".bin").forEach(bn=>{const k=+bn.dataset.b;bn.querySelector(".bi").innerHTML=QS.pool.filter(i=>QS.placed[i]===k).map(i=>mk(i,QS.mark?.[i])).join("")});
+  document.querySelectorAll(".it").forEach(x=>{const i=+x.dataset.i;x.onclick=e=>{e.stopPropagation();if(QS.over)return;if(QS.placed[i]!=null&&QS.sel!==i&&x.closest(".bin")){delete QS.placed[i];QS.sel=i}else QS.sel=QS.sel===i?null:i;AU.sfx("click");drawCls()};
+    x.ondragstart=e=>e.dataTransfer.setData("text",String(i))})}
+function checkCls(){const it=QS.it;if(QS.over)return;if(Object.keys(QS.placed).length<it.items.length){toast("ضع كل البطاقات في الصناديق أولًا");return}
+  const wrong=it.items.map((x,i)=>QS.placed[i]!==x[1]?i:-1).filter(i=>i>=0);
+  if(!wrong.length){QS.mark={};it.items.forEach((_,i)=>QS.mark[i]="good");drawCls();judge(true,$("bCheck"));return}
+  if(QS.att===0){QS.mark={};wrong.forEach(i=>QS.mark[i]="bad");drawCls();judge(false,$("bCheck"));setTimeout(()=>{wrong.forEach(i=>delete QS.placed[i]);QS.mark={};if(!QS.over)drawCls()},1300)}
+  else{it.items.forEach((x,i)=>QS.placed[i]=x[1]);QS.mark={};it.items.forEach((_,i)=>QS.mark[i]=wrong.includes(i)?"bad":"good");drawCls();judge(false,$("bCheck"))}}
+function judge(ok,el){const p=P(),it=QS.it,puzzle=p.q>=18;
+  if(ok){QS.over=true;el.classList.add("ok");if(it.t==="spot")el.insertAdjacentHTML("afterend",`<span class="fix">${esc(it.fix)}</span>`);
+    let g=QS.att===0?(puzzle?20:10):(puzzle?10:5);if(QS.tool)g=Math.max(1,g-2);
+    p.pts+=g;p.correct++;let bonus="";
+    if(QS.att===0){p.streak++;const bs={3:3,5:5,10:10}[p.streak];if(bs){p.pts+=bs;bonus=` • سلسلة ${AR(p.streak)} إجابات صحيحة! +${AR(bs)}`}
+      if(p.streak%3===0){const t=["lens","file","elim"][Math.floor(Math.random()*3)];p.tools[t]++;bonus+=` • ربحت أداة: ${{lens:"🔍 عدسة القاعدة",file:"📁 ملف القضية",elim:"❌ إبعاد المشتبه به"}[t]}`;AU.sfx("tool")}}
+    else p.streak=0;
+    AU.sfx("ok");showFb(true,`إجابة صحيحة! +${AR(g)} نقاط${bonus}`,it.f);finishQ()}
+  else{AU.sfx("no");$("dos").classList.remove("shake");void $("dos").offsetWidth;$("dos").classList.add("shake");
+    if(QS.att===0){QS.att=1;if(el.classList.contains("op")||el.classList.contains("word"))el.classList.add("no");
+      showFb(false,"ليست هذه يا محقق… فكّر مرة أخرى!","لديك محاولة ثانية. يمكنك استخدام «عدسة القاعدة» لتتذكّر القاعدة.",true);if(it.t==="fill")setTimeout(()=>{if(!QS.over)$("blank").textContent="؟"},700)}
+    else{QS.over=true;p.streak=0;if(el.classList.contains("op")||el.classList.contains("word"))el.classList.add("no");
+      if(it.t==="mc"||it.t==="fill"||it.t==="clue"){const r=document.querySelector(`.op[data-o="${it.a}"]`);r&&r.classList.add("ok");if(it.t==="fill")$("blank").textContent=it.o[it.a]}
+      if(it.t==="spot"){const w=[...document.querySelectorAll(".word")].find(x=>strip(x.textContent)===strip(it.a));if(w){w.classList.add("ok");w.insertAdjacentHTML("afterend",`<span class="fix">${esc(it.fix)}</span>`)}}
+      showFb(false,"انتهت المحاولتان، وهذه هي الإجابة الصحيحة:",it.f);finishQ()}}
+  updSide()}
+function showFb(g,title,msg,keep){const f=$("fb");f.className="fb on "+(g?"g":"r");f.innerHTML=`<div class="av">${CH.insp()}</div><div><b>${esc(title)}</b>${esc(msg)}</div>`}
+function finishQ(){const p=P();document.querySelectorAll(".op,.word").forEach(x=>x.disabled=true);
+  p.q++;let stageDone=false;if(p.q>=20){p.q=0;p.stage++;stageDone=true;const t=["lens","file","elim"][p.stage%3];p.tools[t]++;if(p.stage>=10){p.done=true;p.stage=10}}
+  saveP(p);updTop();updSide();const n=$("bNext");n.style.display="inline-flex";n.textContent=stageDone?"افتح الدليل 🔓":"السؤال التالي ←";n.onclick=()=>{AU.sfx("click");stageDone?stageComplete():renderQ()};n.focus()}
+function updSide(){const p=P();if(!p)return;$("ptsNow").textContent=AR(p.pts);$("stk").textContent=p.streak>=2?`🔥 سلسلة: ${AR(p.streak)}`:"";
+  $("cLens").textContent=AR(p.tools.lens);$("cFile").textContent=AR(p.tools.file);$("cElim").textContent=AR(p.tools.elim);
+  const over=!QS||QS.over,it=QS&&QS.it;$("tLens").disabled=over||!p.tools.lens;$("tFile").disabled=over||!p.tools.file;
+  const remain=it?[...document.querySelectorAll(".op:not(.no):not(.gone)")].length:0;
+  $("tElim").disabled=over||!p.tools.elim||!it||it.tf||!["mc","fill","clue"].includes(it.t)||remain<3||(it.t==="clue"&&$("cq").style.display==="none")}
+$("tLens").onclick=()=>useTool("lens");$("tFile").onclick=()=>useTool("file");$("tElim").onclick=()=>useTool("elim");
+function useTool(t){const p=P();if(!p||!QS||QS.over||!p.tools[t])return;const s=STAGES[p.stage];AU.sfx("tool");
+  if(t==="elim"){const c=[...document.querySelectorAll(".op:not(.no):not(.gone)")].filter(x=>+x.dataset.o!==QS.it.a);if(c.length<2&&c.length+1<3)return;c[Math.floor(Math.random()*c.length)].classList.add("gone")}
+  if(t==="lens")openModal(`<h3>🔍 عدسة القاعدة</h3><div style="font-size:19px;line-height:1.9">${s.rule}</div>`);
+  if(t==="file")openModal(`<h3>📁 ملف القضية: مثال محلول</h3><div style="font-size:19px;line-height:1.9;background:#fffaf0;border-radius:14px;padding:12px">${s.ex}</div>`);
+  p.tools[t]--;QS.tool=true;saveP(p);updSide()}
+
+/* ===================== إتمام المرحلة ===================== */
+function stageComplete(){const p=P(),i=p.done?9:p.stage-1,s=STAGES[i];AU.sfx("stamp");setTimeout(()=>AU.sfx(p.done?"win":"clue"),400);confetti();
+  const r=RANKS.find(k=>k.at===i+1);const sus=s.sus!=null?`<p style="font-size:18px">🕵️ تبرئة مشتبه به: <b>${esc(SUS[s.sus].n)}</b></p>`:"";
+  openModal(`<div class="stage-ov"><div class="bigstamp">تم حل الدليل</div><h3 style="margin-top:18px">أحسنت يا ${esc(p.name)}! أنهيت مرحلة «${esc(s.n)}»</h3><p style="font-size:19px">🧩 الدليل ${AR(i+1)}: ${esc(s.clue)}</p><div>حرف جديد من كلمة السر:</div><div class="letter">${PASS[i]}</div>${sus}${r?`<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0"><div style="width:70px">${badgeSvg(r.c,RANKS.indexOf(r))}</div><b style="font-size:22px">وسام جديد: ${esc(r.t)}</b></div>`:""}<p>نقاطك الآن: <b>${AR(p.pts)}</b> • ربحت أداة مساعدة جديدة 🎁</p><button class="btn big" id="bAfter">${p.done?"اكشف الحقيقة 📜":"العودة إلى لوحة القضية"}</button></div>`);
+  $("bAfter").onclick=()=>{closeModal();go(p.done?"s-final":"s-board")}}
+
+/* ===================== النهاية والشهادة ===================== */
+function renderFinal(){const p=P();if(!p)return go("s-home",false);
+  $("finKid").innerHTML=CH.kid();$("finSalem").innerHTML=CH.salem();$("finInsp").innerHTML=CH.insp();
+  $("finStory").textContent=`اكتملت كلمة السر: «كنز العربية»! تبعتَ الأدلة إلى المكتبة القديمة في المتحف، فوجدت الخطّاط العجوز سالم بن راشد يحرس المخطوطة بأمان بين الرفوف. لم تُسرق المخطوطة أبدًا؛ خبّأها الخطّاط ليحميها، وترك رسائل لغوية ليختبر من يستحق لقب «حارس اللغة». وأنت يا ${p.name} استحققته بجدارة!`;
+  AU.sfx("win");confetti();drawCert(p)}
+function drawCert(p){const c=$("certCv"),x=c.getContext("2d"),W=c.width,H=c.height;
+  const go2=()=>{x.clearRect(0,0,W,H);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#fbf3df");g.addColorStop(1,"#efdfba");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle="#b8891f";x.lineWidth=18;x.strokeRect(30,30,W-60,H-60);x.strokeStyle="#14264a";x.lineWidth=4;x.strokeRect(62,62,W-124,H-124);
+  x.direction="rtl";x.textAlign="center";const F=(s,w)=>`${w||700} ${s}px Tajawal, Dubai, Arial`;
+  x.fillStyle="#14264a";x.font=F(30);x.fillText("مملكة البحرين • مدرسة سافرة الابتدائية الإعدادية للبنين",W/2,140);
+  x.fillStyle="#7a2418";x.font=F(96,900);x.fillText("شهادة حارس اللغة",W/2,270);
+  x.fillStyle="#2b2116";x.font=F(36,500);x.fillText("تشهد إدارة التحقيق في متحف البحرين الوطني بأن المحقق",W/2,370);
+  x.fillStyle="#14264a";x.font=F(84,900);x.fillText(p.name,W/2,480);
+  x.fillStyle="#2b2116";x.font=F(36,500);x.fillText("قد حلّ قضية «سرّ مخطوطة الضاد المفقودة» بنجاح،",W/2,570);
+  x.fillText("وأتقن قواعد النحو والإملاء، فاستحق لقب «محقق أسطوري».",W/2,625);
+  x.fillStyle="#7a2418";x.font=F(44,800);x.fillText(`مجموع النقاط: ${AR(p.pts)}   •   الإجابات الصحيحة: ${AR(p.correct)} من ${AR(200)}`,W/2,720);
+  const d=new Date();x.fillStyle="#2b2116";x.font=F(32,500);x.fillText("التاريخ: "+d.toLocaleDateString("ar-BH",{year:"numeric",month:"long",day:"numeric"}),W/2,790);
+  x.font=F(32,700);x.textAlign="right";x.fillText("معلم المادة: أ. خالد الحمري",W-170,950);x.textAlign="left";x.fillText("مدير المدرسة: أ. حمود أحمد",170,950);
+  x.textAlign="center";x.save();x.translate(W/2,960);x.rotate(-.12);x.strokeStyle="#c0392b";x.lineWidth=7;x.beginPath();x.arc(0,0,92,0,7);x.stroke();x.fillStyle="#c0392b";x.font=F(30,900);x.fillText("تم حل",0,-8);x.fillText("القضية",0,32);x.restore();
+  [W-190,190].forEach(cx=>{x.save();x.translate(cx,260);x.fillStyle="#c9a33a";for(let r=0;r<2;r++){x.save();x.rotate(r*Math.PI/4);x.fillRect(-34,-34,68,68);x.restore()}x.fillStyle="#14264a";x.beginPath();x.arc(0,0,22,0,7);x.fill();x.fillStyle="#f3e7cc";x.font="900 28px Tajawal, Arial";x.textAlign="center";x.textBaseline="middle";x.fillText("ض",0,2);x.restore()});x.textBaseline="alphabetic"};
+  (document.fonts&&document.fonts.load?document.fonts.load('900 40px Tajawal').then(go2,go2):go2())}
+$("bPng").onclick=async()=>{const p=P();if(!p)return;const c=$("certCv");c.toBlob(async b=>{const fn=`شهادة حارس اللغة - ${p.name}.png`;
+  try{const dl=window.claude&&claude.use?await claude.use("downloads"):null;if(dl){await dl.save({filename:fn,data:b});return}}catch(e){toast("لم يكتمل الحفظ.");return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove()},"image/png")};
+$("bPrint").onclick=()=>{try{window.print()}catch(e){}setTimeout(()=>toast("إذا لم تظهر نافذة الطباعة، احفظ الشهادة صورةً ثم اطبعها."),600)};
+$("bFinLead").onclick=()=>go("s-lead");
+
+/* ===================== لوحة المحققين ===================== */
+function renderLead(){const arr=ROSTER.names.map(n=>PL[key(n)]||newP(n)).map(p=>({p,prog:p.done?200:p.stage*20+p.q})).sort((a,b)=>b.p.pts-a.p.pts||b.prog-a.prog);
+  const me=P();
+  $("race").innerHTML=`<div class="ln"></div><div class="fin">📜</div>`+arr.filter(a=>a.prog>0||(me&&a.p.name===me.name)).map(a=>`<div class="dot ${me&&a.p.name===me.name?"me":""}" style="right:${4+a.prog/200*88}%" title="${esc(a.p.name)}">${esc(a.p.name.trim()[0])}</div>`).join("");
+  $("lbBody").innerHTML=arr.map((a,i)=>{const r=rankOf(a.p);const m=["🥇","🥈","🥉"][i]&&a.p.pts>0?["🥇","🥈","🥉"][i]:AR(i+1);
+    return `<tr class="${me&&a.p.name===me.name?"me":""}"><td>${m}</td><td style="font-weight:800">${esc(a.p.name)}</td><td>${r?esc(r.t):"متدرّب"}</td><td>${a.p.done?"✔ محلولة":AR(a.p.stage+1)}</td><td><div class="bar"><i style="width:${a.prog/2}%"></i></div></td><td class="n">${AR(a.p.pts)}</td></tr>`}).join("");
+  if(!remote.db&&!remote.fb)$("syncNote").textContent="💾 النتائج محفوظة على هذا الجهاز حتى يتوفر الاتصال."}
+$("bBoard1").onclick=$("bBoard2").onclick=$("bLead3").onclick=()=>{closeDrawer();ensureAudio();go("s-lead")};
+
+/* ===================== النوافذ والقائمة ===================== */
+function openModal(h){$("modal").innerHTML=`<button class="x" aria-label="إغلاق" id="mx">✕</button>`+h;$("ov").classList.add("on");$("mx").onclick=closeModal}
+function closeModal(){$("ov").classList.remove("on")}
+$("ov").onclick=e=>{if(e.target.id==="ov")closeModal()};
+function confirmBox(msg,yes){openModal(`<h3>تأكيد</h3><p style="font-size:19px">${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" style="color:var(--ink)" id="cNo">إلغاء</button><button class="btn red" id="cYes">نعم</button></div>`);$("cNo").onclick=closeModal;$("cYes").onclick=()=>{closeModal();yes()}}
+const closeDrawer=()=>$("drawer").classList.remove("on");
+$("bMenu").onclick=e=>{e.stopPropagation();$("drawer").classList.toggle("on")};
+document.addEventListener("click",e=>{if(!$("drawer").contains(e.target)&&e.target.id!=="bMenu")closeDrawer()});
+$("bBack").onclick=()=>{closeDrawer();closeModal();AU.sfx("click");if(cur==="s-play")go("s-board",false);else back()};
+$("bHome").onclick=()=>{closeDrawer();closeModal();hist.length=0;go("s-home",false)};
+$("bExit").onclick=()=>confirmBox("هل تريد الخروج من التحقيق؟ سيُحفظ تقدّمك.",()=>{curKey=null;hist.length=0;AU.stopMusic();go("s-home",false)});
+$("bMute").onclick=()=>{SET.muted=!SET.muted;LS.set("mlq_set",SET);ensureAudio();AU.apply();if(SET.muted)AU.stopMusic();else if(SET.musicOn)AU.startMusic();updTop()};
+function applySet(){$("app").style.filter=`brightness(${SET.bright/100})`;$("app").dataset.mode=SET.day?"day":"night";
+  $("setBright").value=SET.bright;$("setMusic").value=SET.music;$("setSfx").value=SET.sfx;$("setMusicOn").checked=SET.musicOn;$("setSfxOn").checked=SET.sfxOn;$("setDay").checked=SET.day;AU.apply();$("bMute").textContent=SET.muted?"🔇":"🔊"}
+const bindSet=(id,k,f)=>$(id).oninput=()=>{SET[k]=f($(id));LS.set("mlq_set",SET);applySet();if(k==="musicOn"){ensureAudio();SET.musicOn?AU.startMusic():AU.stopMusic()}};
+bindSet("setBright","bright",e=>+e.value);bindSet("setMusic","music",e=>+e.value);bindSet("setSfx","sfx",e=>+e.value);
+bindSet("setMusicOn","musicOn",e=>e.checked);bindSet("setSfxOn","sfxOn",e=>e.checked);bindSet("setDay","day",e=>e.checked);
+$("bResetSet").onclick=()=>confirmBox("إعادة الإعدادات إلى وضعها الافتراضي؟",()=>{SET=Object.assign({},DEF_SET);LS.set("mlq_set",SET);applySet();toast("تمت إعادة ضبط الإعدادات")});
+$("bHelp").onclick=()=>{closeDrawer();openModal(`<h3>📖 تعليمات اللعب</h3><ol style="font-size:18px;line-height:1.9">
+<li>اختر اسمك من قائمة «اسم المحقق» واضغط «ابدأ التحقيق».</li><li>القضية عشر مراحل، في كل مرحلة ٢٠ سؤالًا تتدرّج من السهل إلى لغز المرحلة.</li>
+<li>لكل سؤال محاولتان: ١٠ نقاط من المحاولة الأولى، و٥ من الثانية، ولغز المرحلة ضعف ذلك.</li>
+<li>كل ٣ إجابات صحيحة متتالية تربحك أداة مساعدة، وتمنحك السلاسل نقاطًا إضافية.</li>
+<li>الأدوات: 🔍 تعرض القاعدة، 📁 تعرض مثالًا محلولًا، ❌ تحذف خيارًا خاطئًا. استخدامها ينقص نقطتين من نقاط السؤال.</li>
+<li>بعد كل مرحلة تحصل على دليل وحرف من كلمة السر ووسام. اجمع الحروف العشرة لتكشف الحقيقة!</li>
+<li>تابع زملاءك في «لوحة المحققين».</li></ol>`)};
+$("bAbout").onclick=()=>{closeDrawer();openModal(`<h3>ℹ️ عن اللعبة</h3><p style="font-size:18px">«المحقق اللغوي الصغير» لعبة تحقيق لغوية لطلاب الصف السادس الابتدائي في مادة اللغة العربية (الفصل الدراسي الأول).</p><p>الدروس: إفراد الفعل مع الفاعل، نائب الفاعل، المثنى، جمع المذكر السالم، جمع المؤنث السالم، جمع التكسير، حذف الألف من كلمتي ابن وابنة، همزة الوصل وهمزة القطع.</p><p>الأسئلة مستلهمة من كتاب التدريبات اللغوية وكراسة «روضة البيان».</p><p><b>إعداد: أ. خالد الحمري</b><br>مدرسة سافرة الابتدائية الإعدادية للبنين – مملكة البحرين</p>`)};
+
+/* ===================== لوحة المعلم ===================== */
+$("bTeacher").onclick=()=>{closeDrawer();openModal(`<h3>👨‍🏫 لوحة المعلم</h3><p>أدخل الرمز السري:</p><form id="pinF" class="row"><input class="inp" id="pinI" type="password" inputmode="numeric" autocomplete="off"><button class="btn">دخول</button></form>`);
+  $("pinF").onsubmit=e=>{e.preventDefault();if($("pinI").value===String(ROSTER.pin))teacher();else{toast("الرمز غير صحيح");$("pinI").value=""}};$("pinI").focus()};
+function teacher(){const rows=sortNames(ROSTER.names).map(n=>{const p=PL[key(n)]||newP(n);return `<div class="trow"><div><b>${esc(n)}</b><div style="font-size:13px;opacity:.75">${p.done?"القضية محلولة":"المرحلة "+AR(p.stage+1)+" – السؤال "+AR(p.q+1)} • ${AR(p.pts)} نقطة</div></div><button class="sm" data-a="ed" data-n="${esc(n)}">تعديل</button><button class="sm" data-a="rs" data-n="${esc(n)}">تصفير</button><button class="sm r" data-a="dl" data-n="${esc(n)}">حذف</button></div>`}).join("");
+  openModal(`<h3>👨‍🏫 لوحة المعلم</h3><form id="addF" class="row"><input class="inp" id="addI" placeholder="اسم طالب جديد" style="flex:1"><button class="btn">إضافة</button></form><div class="tlist">${rows}</div>
+  <div class="row"><button class="btn ghost" style="color:var(--ink)" id="tCsv">تصدير النتائج (Excel/CSV)</button><button class="btn red" id="tAll">تصفير تقدّم الجميع</button></div>
+  <form id="pinC" class="row" style="margin-top:12px"><input class="inp" id="pinN" placeholder="رمز سري جديد" inputmode="numeric"><button class="btn ghost" style="color:var(--ink)">تغيير الرمز</button></form>`);
+  $("addF").onsubmit=e=>{e.preventDefault();const n=$("addI").value.trim().replace(/\s+/g," ");if(!n)return;if(ROSTER.names.includes(n)){toast("الاسم موجود");return}ROSTER.names.push(n);saveRoster();fillNames();toast("أُضيف "+n);teacher()};
+  $("pinC").onsubmit=e=>{e.preventDefault();const v=$("pinN").value.trim();if(v.length<3){toast("الرمز قصير جدًّا");return}ROSTER.pin=v;saveRoster();toast("تم تغيير الرمز السري")};
+  $("tAll").onclick=()=>confirmBox("تصفير تقدّم جميع الطلاب ونقاطهم؟",()=>{ROSTER.names.forEach(n=>{PL[key(n)]=newP(n);saveP(PL[key(n)])});toast("تم التصفير");teacher()});
+  $("tCsv").onclick=exportCsv;
+  document.querySelectorAll(".trow .sm").forEach(b=>b.onclick=()=>{const n=b.dataset.n,a=b.dataset.a;
+    if(a==="dl")confirmBox(`حذف الطالب «${n}» ونتائجه؟`,()=>{ROSTER.names=ROSTER.names.filter(x=>x!==n);delete PL[key(n)];delRemote(n);if(curKey===key(n))curKey=null;saveRoster();fillNames();teacher()});
+    if(a==="rs")confirmBox(`تصفير تقدّم «${n}»؟`,()=>{PL[key(n)]=newP(n);saveP(PL[key(n)]);teacher()});
+    if(a==="ed")editP(n)})}
+function editP(n){const p=PL[key(n)]||newP(n);
+  openModal(`<h3>تعديل: ${esc(n)}</h3><form id="edF" style="display:grid;gap:10px"><label>الاسم<input class="inp" id="eN" value="${esc(n)}"></label><label>النقاط<input class="inp" id="eP" type="number" min="0" value="${p.pts}"></label><label>المرحلة (١–١٠، و١١ = القضية محلولة)<input class="inp" id="eS" type="number" min="1" max="11" value="${p.done?11:p.stage+1}"></label><div class="row"><button class="btn">حفظ</button><button type="button" class="btn ghost" style="color:var(--ink)" id="eBack">رجوع</button></div></form>`);
+  $("eBack").onclick=teacher;
+  $("edF").onsubmit=e=>{e.preventDefault();const nn=$("eN").value.trim().replace(/\s+/g," ")||n;const s=Math.min(11,Math.max(1,+$("eS").value||1));
+    const q=Object.assign({},p,{name:nn,pts:Math.max(0,+$("eP").value||0),stage:s===11?10:s-1,q:s===11?0:(s-1===p.stage?p.q:0),done:s===11});
+    if(nn!==n){if(ROSTER.names.includes(nn)){toast("الاسم موجود");return}ROSTER.names=ROSTER.names.map(x=>x===n?nn:x);delete PL[key(n)];delRemote(n);if(curKey===key(n))curKey=key(nn);saveRoster();fillNames()}
+    PL[key(nn)]=q;saveP(q);toast("تم الحفظ");teacher()}}
+async function exportCsv(){const rows=[["الاسم","المرحلة","السؤال","النقاط","الإجابات الصحيحة","الرتبة","الحالة"]];
+  sortNames(ROSTER.names).forEach(n=>{const p=PL[key(n)]||newP(n),r=rankOf(p);rows.push([n,p.done?10:p.stage+1,p.done?20:p.q+1,p.pts,p.correct,r?r.t:"متدرّب",p.done?"محلولة":"قيد التحقيق"])});
+  const csv="﻿"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\r\n");const fn="نتائج المحقق اللغوي الصغير.csv";
+  try{const dl=window.claude&&claude.use?await claude.use("downloads"):null;if(dl){await dl.save({filename:fn,data:csv});return}}catch(e){toast("لم يكتمل التصدير.");return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=fn;document.body.appendChild(a);a.click();a.remove()}
+
+/* ===================== قصاصات الاحتفال ===================== */
+function confetti(){const c=$("cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const cols=["#e2b956","#c0392b","#1aa39a","#f6eedc","#4aa3df"];
+  const ps=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,r:4+Math.random()*6,a:Math.random()*6,s:(Math.random()-.5)*.2,c:cols[Math.floor(Math.random()*5)]}));
+  const t0=performance.now();(function f(t){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.a+=p.s)*1.5;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(t-t0<3500)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})(t0)}
+
+/* ===================== البدء ===================== */
+$("homeInsp").innerHTML=CH.insp();
+fillNames();applySet();updTop();initRemote();
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeDrawer()}});
+}
+</script>
+</body>
+</html>
